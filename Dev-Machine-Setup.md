@@ -64,9 +64,6 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     - Windows - [Install from Python's website](https://www.python.org/downloads/)
     - Linux - `sudo apt install python-pip` or `sudo apt install python3-pip`
     
-1. Install **[.NET Core SDK](https://www.microsoft.com/net/core#windowscmd)**
-    - The .NET Core SDK does not run on ARM, so you do not need to install this on Raspberry Pi.
-
 1. Install [Azure CLI 2.0](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)
 
 1. Install [Azure CLI IoT Extension](https://github.com/Azure/azure-iot-cli-extension/)
@@ -85,8 +82,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     Execute the following commands to install the packages.
     
     ```
-    npm i -g iothub-explorer
-    npm i -g tree-kill
+    npm i -g iothub-explorer tree-kill
     ``` 
         
 1. Install **System Dependencies**
@@ -112,3 +108,9 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     ```
     pip install iotedgedev
     ```  
+1. Install **[.NET Core SDK](https://www.microsoft.com/net/download)** (for C# module and C# Azure Functions module development only)
+    - You need .NET Core SDK 2.1 or later to run it on ARM.
+
+1. Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)** (for Python module development only): `pip install -U cookiecutter`
+
+1. Install **[Yeoman](http://yeoman.io/) and [Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module)** (for Node.js module development only): `npm i -g yo generator-azure-iot-edge-module`
