@@ -82,7 +82,8 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     Execute the following commands to install the packages.
     
     ```
-    npm i -g iothub-explorer tree-kill
+    npm i -g iothub-explorer
+    npm i -g tree-kill
     ``` 
         
 1. Install **System Dependencies**
