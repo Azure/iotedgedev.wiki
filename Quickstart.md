@@ -30,7 +30,7 @@ The only thing you need to install is Docker. All of the other dev dependencies 
 
     `iotedgedev init`
 
-    > 'iotedgedev init' will run both 'iotedgedev solution .' and 'iotedgedev azure', which will create a solution and setup your Azure resource in a single comamnd.
+    > 'iotedgedev init' will run both 'iotedgedev solution .' and 'iotedgedev azure', which will create a solution and setup your Azure resource in a single command.
 
 1. **Build & Push IoT Edge Modules**
 

@@ -39,7 +39,7 @@ The settings used for this module are stored in a .env file in the root of your 
 
 1. Open `.env` and set variables
 
-    You only need to set the `IOTHUB_CONNECTION_STRING` AND `DEVICE_CONNNECTION_STRING` settings, which you can get from the Azure Portal.
+    You only need to set the `IOTHUB_CONNECTION_STRING` AND `DEVICE_CONNECTION_STRING` settings, which you can get from the Azure Portal.
 
     ```
     IOTHUB_CONNECTION_STRING=""

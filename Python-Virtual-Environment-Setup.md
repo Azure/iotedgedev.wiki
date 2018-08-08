@@ -1,4 +1,4 @@
-You can run `iotedgedev` inside a Python Vritual Environment. 
+You can run `iotedgedev` inside a Python Virtual Environment.
 
 1. Install virtualenv
 
