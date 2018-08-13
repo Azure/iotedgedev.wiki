@@ -1,4 +1,4 @@
-Here's what you need to do to get Azure IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine. If you are using a separate Edge device, like a Raspberry Pi, you do not need to run all of these steps on your IoT Edge device, you can just use `iotedgectl` directly on the device. See the [IoT Edge Device Setup](iot-edge-device-setup) wiki page for more information on setting up your Edge device.
+Here's what you need to do to get Azure IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine. If you are using a separate Edge device, like a Raspberry Pi, you do not need to run all of these steps on your IoT Edge device, you can install and setup Edge runtime directly on the device. See the [IoT Edge Device Setup](iot-edge-device-setup) wiki page for more information on setting up your Edge device.
 
 > Note: See the ["Test Coverage"](test-coverage) wiki page to see what the IoT Edge Dev Tool has been tested with.
 
@@ -37,7 +37,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
 1. Install **[Docker](https://docs.docker.com/engine/installation/)**
     - Windows    
-        - Switch to Linux Containers if you are running Windows.
+        > Be sure to check whether you are running in Linux container mode or Windows container mode.
 
     - Windows Subsystem for Linux (WSL)
 
@@ -60,7 +60,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     - Linux
         - We've seen some issues with docker.io. If Edge doesn't run for you, then try installing Docker CE directly instead of via docker.io. Use the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
         
-1. Install **Python 2.7+ or Python 3.6+**
+1. Install **Python 2.7+ or Python 3.6+** (Python 3.6 is preferred)
     - Windows - [Install from Python's website](https://www.python.org/downloads/)
     - Linux - `sudo apt install python-pip` or `sudo apt install python3-pip`
     
@@ -73,17 +73,14 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
 1. Install [Node.js](https://nodejs.org/en/download/)
 
-    - Node.js is required for the `iotedgedev monitor` command, which uses the Node.js package: `iothub-explorer monitor-events`. Node.js won't be required soon as the monitor-events functionality is currently being ported to the Az IoT Extension. 
+    - Node.js is required for the `iotedgedev monitor` command, which uses the Node.js package: `iothub-explorer monitor-events`. This won't be required for Python 3.6+ as the monitor-events functionality is currently ported to the Azure CLI IoT Extension. 
 
 1. Install Node.js Packages
 
-    Install the following packages: [iothub-explorer](https://www.npmjs.com/package/iothub-explorer) and [tree-kill](https://www.npmjs.com/package/tree-kill).
-    
-    Execute the following commands to install the packages.
+    Execute the following commands to install the Node.js packages.
     
     ```
     npm i -g iothub-explorer
-    npm i -g tree-kill
     ``` 
         
 1. Install **System Dependencies**
@@ -91,7 +88,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     > You can also run under a Python Virtual Environment.  See the [Python Virtual Environment Setup](python-virtual-environment-setup) instructions page for details on how to set that up.
 
     1. System Dependencies
-        1. Mac:
+        1. macOS:
             ```
             sudo easy_install pip
             brew install libffi

@@ -1,4 +1,4 @@
-Here is the absolute fastest way to get started with IoT Edge Dev. This quickstart will run a container, create a solution, setup Azure resources, build and deploy modules to your device, setup and start the Edge Runtime and then monitor messages flowing into IoT Hub.
+Here is the absolute fastest way to get started with IoT Edge Dev. This quickstart will run a container, create a solution, setup Azure resources, build the module images, setup and start the Edge simulator, monitor messages flowing into IoT Hub and then deploy the solution to your IoT Edge devices.
 
 Here's a 3 minute video walk-through of this Quickstart:
 
@@ -26,26 +26,41 @@ The only thing you need to install is Docker. All of the other dev dependencies 
     docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v /home/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
-1. **Initialize Edge Solution and Setup Azure Resources**
+1. **Initialize IoT Edge Solution and Setup Azure Resources**
 
     `iotedgedev init`
 
-    > 'iotedgedev init' will run both 'iotedgedev solution .' and 'iotedgedev azure', which will create a solution and setup your Azure resource in a single command.
+    > `iotedgedev init` will run both `iotedgedev create .` and `iotedgedev iothub setup`, which will create a solution and setup your Azure resources in a single command.
 
-1. **Build & Push IoT Edge Modules**
+1. **Add modules to IoT Edge Solution**
 
-    `iotedgedev push`
+    > `iotedgedev create .` will add a default C# `filtermodule` to the solution. You can add more modules with:
 
-    > You can also combine build, push and deploy with `iotedgedev push --deploy`
-
-1. **Deploy Modules to IoT Edge Device**
-
-    `iotedgedev deploy`
+    `iotedgedev add modulename --template csharp`
     
-1. **Start the IoT Edge Runtime**
+    > Currently the available template values are `csharp`, `nodejs`, `python`, `csharpfunction`. We are working on supporting more templates.
+
+1. **Build IoT Edge Modules**
+
+    `iotedgedev build`
+ 
+1. **Setup the IoT Edge Simulator**
+
+    `iotedgedev setup`
+
+1. **Start the IoT Edge Simulator to run the solution**
 
     `iotedgedev start`
 
 1. **Monitor Messages sent from IoT Edge to IoT Hub**
 
     `iotedgedev monitor`
+
+1. **Push IoT Edge Modules**
+
+    `iotedgedev push`
+
+1. **Deploy Modules to IoT Edge Device**
+
+    `iotedgedev deploy`
+    > You can also combine push and deploy with `iotedgedev push --deploy`

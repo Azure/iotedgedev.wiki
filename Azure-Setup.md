@@ -4,20 +4,20 @@ The following will show you how to setup your Azure Resources via the CLI instea
 
 First, create a solution with the following command:
 
-`iotedgedev solution edgesolution1`
+`iotedgedev create edgesolution1`
 
-Then, cd into that solution:
+Then, `cd` into that solution:
 
 `cd edgesolution`
 
-Then, run the `iotedgedev azure` command to setup your Azure Resources. This command will bring you through a series of prompts to create Azure Resources and retrieve your IoT Hub and Edge Device connection strings and save them to the `.env` file in the root of the project. All subsequent commands will use those environment variables.
+Then, run the `iotedgedev iothub setup` command to setup your Azure Resources. This command will bring you through a series of prompts to create Azure Resources and retrieve your IoT Hub and Edge Device connection strings and save them to the `.env` file in the root of the project. All subsequent commands will use those environment variables.
 
-Here are all the `azure` command options:
+Here are all the `iotedgedev iothub setup` command options:
 
 > You can override all of these parameters with environment variables. Please see the .env file in your solution for details.
 
 ```
-iotedgedev azure
+iotedgedev iothub setup
     --credentials USERNAME PASSWORD
     --service-principal USERNAME PASSWORD TENANT
     --subscription THE_SUBSCRIPTION_ID 
@@ -35,13 +35,13 @@ You can use the following `az cli` command to create a service principal:
 az ad sp create-for-rbac -n "iotedgedev01"
 ```
 
-> Note: Running `iotedgedev azure` without any other parameters will save you time from looking up the required parameter values. The command will help you choose the parameters in an interactive way.
+> Note: Running `iotedgedev iothub setup` without any other parameters will save you time from looking up the required parameter values. The command will help you choose the parameters in an interactive way.
 
 Alternatively, you can deploy the IoT Hub **and** Container Registry with this **Deploy to Azure** template:
 
 [![Azure Deployment](https://azuredeploy.net/deploybutton.png)](https://portal.azure.com/#create/Microsoft.Template/uri/https%3A%2F%2Fraw.githubusercontent.com%2Fazure%2Fiotedgedev%2Fmaster%2Fassets%2Fdeploy%2FARMDeployment%2Fazuredeploy.json)
 
-> Note: If you do not need a Container Registry, or are planning to use a local registry, then you should run the **iotedgedev azure** command instead of running this **Deploy to Azure** template, because the template includes a Container Registry.
+> Note: If you do not need a Container Registry, or are planning to use a local registry, then you should run the **iotedgedev iothub setup** command instead of running this **Deploy to Azure** template, because the template includes a Container Registry.
 
 #### Manual Setup
 1. [**Create Azure IoT Hub**](https://docs.microsoft.com/en-us/azure/iot-hub/iot-hub-csharp-csharp-getstarted#create-an-iot-hub)
@@ -49,7 +49,7 @@ Alternatively, you can deploy the IoT Hub **and** Container Registry with this *
     - In your IoT Hub, click "IoT Edge", then click "Add IoT Edge Device"
 
 1.  **Container Registry**
-    When you develop for IoT Edge, you need to host your images in a container registry, which the IoT Edge runtime will fetch the images from when it starts. 
+    When you develop for IoT Edge, you need to host your images in a container registry, which the IoT Edge runtime will fetch the modules images from when it starts. 
 
     > By default, the IoT Edge Dev Tool, will use the Local Registry.
 
@@ -57,9 +57,11 @@ Alternatively, you can deploy the IoT Hub **and** Container Registry with this *
 
     1. Local Registry
 
-        Set CONTAINER_REGISTRY_SERVER to localhost:5000 and leave CONTAINER_REGISTRY_USERNAME/CONTAINER_REGISTRY_PASSWORD blank.
+        Set `CONTAINER_REGISTRY_SERVER` to `localhost:5000` and leave `CONTAINER_REGISTRY_USERNAME` and `CONTAINER_REGISTRY_PASSWORD` blank.
 
-        `CONTAINER_REGISTRY_SERVER="localhost:5000"`
+        ```
+        CONTAINER_REGISTRY_SERVER="localhost:5000"
+        ```
 
     1. Azure Container Registry
 

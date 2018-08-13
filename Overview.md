@@ -1,53 +1,62 @@
 The **Azure IoT Edge Dev Tool** enables you to do all of the following with simple one-line CLI commands.
 
-1. **Start Container**: 
+1. **Start Container**:
 
     `docker run -it -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge microsoft/iotedgedev`
 
     This container includes all of the dependencies you need for IoT Edge development, including:
 
     - Docker
-    - .NET Core SDK
     - Python
     - Pip
     - Azure CLI
+    - .NET Core SDK
+    - Node.js
+    - [C# module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Module/)
+    - [Yeoman](http://yeoman.io/) and [Node.js template](https://www.npmjs.com/package/generator-azure-iot-edge-module)
+    - [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) (for scaffolding [Python modules](https://github.com/Azure/cookiecutter-azure-iot-edge-module))
+    - [C# Functions module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Function/)
 
-    You can also directly install with: `pip install iotedgedev`   
+    You can also directly install with: `pip install iotedgedev`
     
 1. **Create Solution**: Create a new IoT Edge Solution that includes a sample module and all the the required configuration files.
 
-    `iotedgedev solution edgesolution1`
+    `iotedgedev create edgesolution`
 
-    `cd edgesolution1`
+    `cd edgesolution`
 
 1. **Setup Azure**: Creates or selects your Azure IoT Hub and Edge Device and updates your Environment Variables.
 
-    `iotedgedev azure`
+    `iotedgedev iothub setup`
 
     > This must be run from the root of your solution, so make sure you cd into the `edgesolution1` folder before you run this command.
 
-1. **Build, Push & Deploy**: Build, Push and Deploy modules: 
+1. **Build, Push & Deploy**: Build, Push and Deploy modules:
 
     `iotedgedev push --deploy`
     
-    > This will `dotnet build`, `publish`, `docker build, tag and push` and `deploy modules` to your IoT Edge device.
+    > This will `iotedgedev build`, `iotedgedev push`, and `iotedgedev deploy`.
 
-    If your module is not dotnet, then the dotnet build/publish steps will be skipped.
+    If your module is included in the `BYPASS_MODULES` environment variable, or not included in the deployment manifest template, then the `iotedgedev build` and `iotedgedev push` steps will be skipped.
     
-1. **Setup & Start**: Setup and Start the IoT Edge Runtime: 
+1. **Setup**: Setup the IoT Edge Simulator (provided by the [iotedgehubdev](https://pypi.org/project/iotedgehubdev/) tool):
+
+    `iotedgedev setup`
+
+1. **Start**: Start IoT Edge Simulator:
 
     `iotedgedev start`
 
-1. **View Messages**: View Messages Sent from IoT Edge to IoT Hub: 
+1. **View Messages**: View Messages Sent from IoT Edge to IoT Hub:
 
     `iotedgedev monitor`
 
-1. **View Logs**: View and Save Docker log files: 
+1. **View Logs**: View and Save Docker log files:
 
-    `iotedgedev docker --logs`
+    `iotedgedev docker log`
 
-1. **Setup Custom Registry**: Use a Custom Container Registry: 
+1. **Setup Custom Registry**: Use a Custom Container Registry:
 
-    `iotedgedev docker --setup-registry`
+    `iotedgedev docker setup-registry`
 
-Please see [Azure IoT Edge Dev Resources](https://github.com/jonbgallant/azure-iot-edge-dev) for links to official docs and other IoT Edge dev information.
+Please see [Azure IoT Edge Dev Resources](https://github.com/Azure/iotedgedev) for links to official docs and other IoT Edge dev information.

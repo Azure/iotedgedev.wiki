@@ -7,7 +7,7 @@ The following command will setup the folder structure required for this module
 > Replace `edgesolution1` with the name of your solution.  Use `.` to create in the current folder.
 
 ```
-iotedgedev solution edgesolution1
+iotedgedev create edgesolution1
 cd edgesolution1
 ```
 
@@ -15,9 +15,7 @@ cd edgesolution1
 
 When you create a new solution, it will have the following contents:
 
-1. **modules folders** - Contains all of the modules for your IoT Edge Solution.
-    - The iotedgedev module assumes that you'll structure your Dockerfiles exactly like the filtermodule sample.  Have a Docker folder in the root of the solution, then subfolders within that to support multiple Docker files.
-        
+1. **`modules` folder** - Contains all of the modules for your IoT Edge Solution.
     > It is important that you follow this structure or the module will not work.  Please make suggestions or fork this solution if you would like a different behavior.
 
 1. **.env** - Contains all the required Environment Variables for your IoT Edge Solution.
@@ -27,11 +25,10 @@ When you create a new solution, it will have the following contents:
 1. **Configuration File Templates** - There are two files in the root of the solution:
 
     - `deployment.template.json` - Contains the config that is deployed to your IoT Edge device. It contains references to your modules, module routes and desired property information.
-    - `runtime.template.json` - Contains the config used by your IoT Edge runtime.  It contains your device connection string, your container registry settings and is used when you call the `iotedgedev setup` or `iotedgedev start` commands.
 
-1. **config folder** - All expanded config files are copied to this folder and these files are used at runtime.
+1. **`config` folder** - All expanded config files are copied to this folder and these files are used at runtime.
 
-1. **logs folder** - Contains all the Docker log files for the Runtime and your modules.
+1. **`logs` folder** - Contains all the Docker log files for the Runtime and your modules.
 
 ### Step 2: Update Environment Variables
 
@@ -51,12 +48,10 @@ The settings used for this module are stored in a .env file in the root of your 
     IoT Edge Dev Tool offers a wizard-like command to guide you through setting up Azure and also setting up the Environment Variables properly.
 
     ```
-    iotedgedev azure
+    iotedgedev iothub setup
     ```
 
 ### Step 3: Build and Deploy Modules
-
-> Use `sudo` for Linux.  You __will not__ be able to build on the Raspberry Pi, because the .NET Core SDK does not support ARM. You can build on an x86 based machine and deploy to Pi.
 
 ```
 iotedgedev build --deploy
@@ -64,17 +59,15 @@ iotedgedev build --deploy
 
 The- `build` command will build each module in the `modules` folder and push it to your container registry.  The- `--deploy` command will apply the generated `config/deployment.json` configuration file to your IoT Edge device.  You could also call `deploy` directly with `iotedgedev deploy`.
 
-You can configure what modules will be built and deployed by using the `ACTIVE_MODULES` env var in the `.env` file. You can configure which Dockerfiles get built and deployed by using the `ACTIVE_DOCKER_DIRS` env var.
+You can configure what modules will be built and deployed by using the deployment manifest template (deployment.template.json file in the solution root folder by default) and the `BYPASS_MODULES` environment variable in the `.env` file. You can configure which Dockerfiles get built and deployed by using the `ACTIVE_DOCKER_PLATFORMS` environment variable.
 
 ### Step 4: Setup and Start the IoT Edge Runtime
 
-> Use 'sudo' for Linux/RaspberryPi
-
-```
-iotedgedev start
-```
-
-The `start` command will apply the `/config/runtime.json` file to your IoT Edge device and will start the IoT Edge runtime. You can also call `iotedgedev setup` and `iotedgedev start` independently.
+- [Linux X64](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux)
+- [Linux ARM32](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-linux-arm)
+- [Windows with Windows container](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows-with-windows)
+- [Windows with Linux container](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-edge-windows-with-linux)
+- [IoT Core](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-install-iot-core)
    
 ### Step 5: Monitor Messages
 
@@ -82,32 +75,32 @@ The `start` command will apply the `/config/runtime.json` file to your IoT Edge 
 iotedgedev monitor
 ```
 
-This will print messages sent from the device specified in DEVICE_CONNECTION_STRING. To use this command, you first need to install the [iothub-explorer](https://github.com/Azure/iothub-explorer) npm package with the following command:
+This will print messages sent from the device specified in `DEVICE_CONNECTION_STRING`. To use this command, you first need to install [Azure CLI 2.0](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest) and [Azure CLI IoT Extension](https://github.com/Azure/azure-iot-cli-extension/) (for Python 3.5+), or [iothub-explorer](https://github.com/Azure/iothub-explorer) (for other Python versions) NPM package with the following command:
 
 ```bash
 npm i -g iothub-explorer
 ```
 
-> NOTE: iothub-explorer is included in the [IoT Edge Dev Container](dev-machine-setup/#iot-edge-dev-container)
+> NOTE: Azure CI 2.0, Azure CLI IoT Extension, and iothub-explorer is included in the [IoT Edge Dev Container](dev-machine-setup/#iot-edge-dev-container)
 
 ### Step 6: Create a new Module
 
-After you have everything running from the IoT Edge Tool solution template, the next step is to develop all the custom modules you need for your scenario.  Here's how you do that:
+By default, IoT Edge Dev Tool will add a C# module named `filtermodule` when you create the solution (this behavior can be changed with the `--module/-m` and `--template/-t` options of the `iotedgedev create` command). After you have everything running from the IoT Edge Tool solution template, you may want to add new modules to the solution. Here's how you do that:
 
-1. Install the .NET Core Module Template
+1. Install the module scaffolding tools and templates
+    1. For C# modules and C# Functions modules, install [.NET Core SDK](https://www.microsoft.com/net/download).
+        - You need .NET Core SDK 2.1 or later to run it on ARM.
+        - C# modules and C# Functions modules scaffolding is based on the [dotnet new template engine](https://docs.microsoft.com/en-us/dotnet/core/tools/custom-templates) coming with the .NET Core SDK. IoT Edge Dev Tool will install the templates automatically.
+    1. For Python modules, install **[Cookiecutter](https://github.com/audreyr/cookiecutter): `pip install -U cookiecutter`
+        - IoT Edge Dev Tool will install the Python module templates automatically.
+    1. For Node.js modules, install [Yeoman](http://yeoman.io/) and [Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module): `npm i -g yo generator-azure-iot-edge-module`
 
-    This is the same template I used to create the filtermodule.  It includes a sample C# module project and Docker files.
-
-    ```bash
-    dotnet new -i Microsoft.Azure.IoT.Edge.Module
-    ```
-
-1. Create a new Module
+1. Add a new module
 
     From the root of your solution:
 
     ```bash
-    dotnet new  aziotedgemodule -o modules/mymodule
+    iotedgedev add mymodule --template csharp
     ```
 
     Now, when you run `iotedgedev build` you will see that `mymodule` is also built and pushed to your container registry.
@@ -124,28 +117,16 @@ After you have everything running from the IoT Edge Tool solution template, the 
     await deviceClient.SendEventAsync("output1", pipeMessage);
     ```
     
-1. Add Module to Config
+1. Check deployment manifest template
 
     1. Open `deployment.template.json`. 
-    1. Copy and paste the filtermodule section and change filtermodule to mymodule.
+    2. You can see that `filtermodule` and `mymodule` are already added in the `modules` section.
 
-    ```javascript
-        "mymodule": {
-            "version": "1.0",
-            "type": "docker",
-            "status": "running",
-            "restartPolicy": "always",
-            "settings": {
-                "image": "${CONTAINER_REGISTRY_SERVER}/mymodule:0.0.1-amd64",
-                "createOptions": ""
-            }
-        }
-    ```
-    > Make sure you change it in two places, the name and the `settings.image` property.
+1. Update the routes
 
-1. Add Route to Config
+    When adding a new module, IoT Edge Dev Tool will add a default `mymoduleToIoTHub` route (an extra `sensorToMymodule` for the default module added when creating the solution).
 
-    By default, your new module acts as a simple pass through. It receives messages and passes them to the output. We will add `mymodule` in between our existing `sensor` and `filter` modules. 
+    Let's make your new module act as a simple pass through. We will add `mymodule` in between our existing `sensor` and `filter` modules. 
 
     1. Open `deployment.template.json`
     1. Replace `$edgeHub.properties.desired.routes` with the following:
@@ -161,8 +142,6 @@ After you have everything running from the IoT Edge Tool solution template, the 
 1. Build and Deploy Modules
 
     Now that we have the module created, code added, and config updated, we are going to rebuild, deploy our module.
-
-    > You will notice that the IoT Edge Runtime automatically detects a new deployment, retrieves the new module, applies the new route and keeps sending messages.
 
     `iotedgedev build --deploy`
 
