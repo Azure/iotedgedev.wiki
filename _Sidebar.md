@@ -8,6 +8,7 @@
 * Commands
     * [Command List](command-list)
     * [Tips](command-tips)
+* [Migration Guides for Public Preview Users](migration-guides)
 * [IoT Edge Device Setup](iot-edge-device-setup)
 * [Python Virtual Environment Setup](python-virtual-environment-setup)
 * [Test Coverage](test-coverage)
