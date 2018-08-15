@@ -28,28 +28,28 @@ Below is a full table of the public preview commands, new commands, and shortcut
 
 Public Preview | New | Shortcut
 -- | -- | --
---set-config | solution genconfig | genconfig 
-solution --create --module --template | solution create --module/-t --template/-t | create
-init | solution init | init
-e2e | solution e2e |
-addmodule --template | solution add --template/-t | add --template/-t
-build --push --deploy | solution build --push/-p --deploy/-d | build --push/-p --deploy/-d
-push --deploy --no-build | solution push --deploy/-d --no-build | push --deploy/-d --no-build
-deploy | solution deploy | deploy
-monitor --timeout | iothub monitor --timeout/-t | monitor --timeout/-t
-azure --setup --credentials --service-principal --subscription --resource-group-location --resource-group-name --iothub-sku --iothub-name --edge-device-id --update-dotenv | iothub setup --credentials --service-principal --subscription --resource-group-location --resource-group-name --iothub-sku --iothub-name --edge-device-id --update-dotenv/-u |  
-modules --add --template | solution add --template | add --template/-t
-modules --build --push --deploy | solution build --push/-p --deploy/-d | build --push/-p --deploy/-d
-modules --push --deploy | solution push --deploy/-d --no-build | push --deploy/-d --no-build
-modules --deploy | solution deploy | deploy
-runtime --setup | *deprecated* |  
-runtime --start | *deprecated* |  
-runtime --stop | *deprecated* |  
-runtime --restart | *deprecated* |  
-runtime --status | *deprecated* |  
-docker --setup-registry | docker setup-registry |  
-docker --clean --remove-modules --remove-containers --remove-images | docker clean --modules/-m --containers/-c --image/-i |  
-docker --logs --show-logs --save-logs | docker log --show/-l --save/-s | docker log --show/-l --save/-s
+`--set-config` | `solution genconfig` | `genconfig `
+`solution --create --module --template` | `solution create --module/-t --template/-t` | `create`
+`init` | `solution init` | `init`
+`e2e` | `solution e2e` |
+`addmodule --template` | `solution add --template/-t` | `add --template/-t`
+`build --push --deploy` | `solution build --push/-p --deploy/-d` | `build --push/-p --deploy/-d`
+`push --deploy --no-build` | `solution push --deploy/-d --no-build` | `push --deploy/-d --no-build`
+`deploy` | `solution deploy` | `deploy`
+`monitor --timeout` | `iothub monitor --timeout/-t` | `monitor --timeout/-t`
+`azure --setup --credentials --service-principal --subscription --resource-group-location --resource-group-name --iothub-sku --iothub-name --edge-device-id --update-dotenv` | `iothub setup --credentials --service-principal --subscription --resource-group-location --resource-group-name --iothub-sku --iothub-name --edge-device-id --update-dotenv/-u` |  
+`modules --add --template` | `solution add --template` | `add --template/-t`
+`modules --build --push --deploy` | `solution build --push/-p --deploy/-d` | `build --push/-p --deploy/-d`
+`modules --push --deploy` | `solution push --deploy/-d --no-build` | `push --deploy/-d --no-build`
+`modules --deploy` | `solution deploy` | `deploy`
+`runtime --setup` | *deprecated* |  
+`runtime --start` | *deprecated* |  
+`runtime --stop` | *deprecated* |  
+`runtime --restart` | *deprecated* |  
+`runtime --status` | *deprecated* |  
+`docker --setup-registry` | `docker setup-registry` |  
+`docker --clean --remove-modules --remove-containers --remove-images` | `docker clean --modules/-m --containers/-c --image/-i` |  
+`docker --logs --show-logs --save-logs` | `docker log --show/-l --save/-s` | `docker log --show/-l --save/-s`
 
 ### New solution folder structure
 
