@@ -42,11 +42,11 @@ Public Preview | New | Shortcut
 `modules --build --push --deploy` | `solution build --push/-p --deploy/-d` | `build --push/-p --deploy/-d`
 `modules --push --deploy` | `solution push --deploy/-d --no-build` | `push --deploy/-d --no-build`
 `modules --deploy` | `solution deploy` | `deploy`
-`runtime --setup` | *deprecated* |  
-`runtime --start` | *deprecated* |  
-`runtime --stop` | *deprecated* |  
-`runtime --restart` | *deprecated* |  
-`runtime --status` | *deprecated* |  
+`runtime --setup` | *deprecated, see [Retirement of `iotedgectl`](#retirement-iotedgectl) section* |  
+`runtime --start` | *deprecated, see [Retirement of `iotedgectl`](#retirement-iotedgectl) section* |  
+`runtime --stop` | *deprecated, see [Retirement of `iotedgectl`](#retirement-iotedgectl) section* |  
+`runtime --restart` | *deprecated, see [Retirement of `iotedgectl`](#retirement-iotedgectl) section* |  
+`runtime --status` | *deprecated, see [Retirement of `iotedgectl`](#retirement-iotedgectl) section* |  
 `docker --setup-registry` | `docker setup-registry` |  
 `docker --clean --remove-modules --remove-containers --remove-images` | `docker clean --modules/-m --containers/-c --image/-i` |  
 `docker --logs --show-logs --save-logs` | `docker log --show/-l --save/-s` | `docker log --show/-l --save/-s`
@@ -73,7 +73,7 @@ With the full support of deployment manifest template for module management, IoT
 
 The default value of `BYPASS_MODULES` and `ACTIVE_DOCKER_PLATFORM` are both `""`, which means you only need to update the deployment manifest template to specify which Dockerfiles to build. Although this will serve most requirements, you are free to update `BYPASS_MODULES` and `ACTIVE_DOCKER_PLATFORM` for your specific scenarios.
 
-### Retiring `iotedgectl`
+### Retirement of `iotedgectl`
 With the GA release of Azure IoT Edge, iotedgectl (a.k.a, [azure-iot-edge-runtime-ctl](https://pypi.org/project/azure-iot-edge-runtime-ctl/)) is retired. In IoT Edge Dev Tool 1.0.0, we replace `iotedgectl` with the IoT Edge Simulator provided by the [iotedgehubdev CLI](https://pypi.org/project/iotedgehubdev/). The `setup`, `start`, and `stop` commands will now control IoT Edge Simulator instead.
 
 ### Misc
