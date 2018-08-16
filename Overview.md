@@ -21,9 +21,10 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
     
 1. **Create Solution**: Create a new IoT Edge Solution that includes a sample module and all the the required configuration files.
 
-    `iotedgedev create edgesolution`
-
-    `cd edgesolution`
+    ```
+    iotedgedev create edgesolution`
+    cd edgesolution
+    ```
 
 1. **Setup Azure**: Creates or selects your Azure IoT Hub and Edge Device and updates your Environment Variables.
 

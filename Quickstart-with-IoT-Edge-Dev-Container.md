@@ -1,16 +1,16 @@
-Here is the absolute fastest way to get started with IoT Edge Dev. This quickstart will run a container, create a solution, setup Azure resources, build the module images, setup and start the Edge simulator, monitor messages flowing into IoT Hub and then deploy the solution to your IoT Edge devices.
+Here is the absolute fastest way to get IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine with the IoT Edge Dev Container.
 
-Here's a 3 minute video walk-through of this Quickstart:
+If you are using a separate Edge device, like a Raspberry Pi, you do not need to run all of these steps on your IoT Edge device, you can install and setup Edge runtime directly on the device. See the [Edge Device Setup](edge-device-setup) wiki page for more information on setting up your Edge device.
 
-[![Azure IoT Edge Dev Tool: Quickstart](https://github.com/Azure/iotedgedev/blob/master/assets/edgedevtoolquickstartsmall.png)](https://aka.ms/iotedgedevquickstart)
+> Note: See the ["Test Coverage"](test-coverage) wiki page to see what the IoT Edge Dev Tool has been tested with.
 
-The only thing you need to install is Docker. All of the other dev dependencies are included in the container. 
+You can use the IoT Edge Dev Tool container to avoid having to install all the dependencies on your local dev machine. The only thing you need to install is Docker. All of the other dev dependencies are included in the container. 
 
 1. **Install [Docker](https://docs.docker.com/engine/installation/)**
 
     - Open Docker Settings and setup a Shared Drive that you'll use to store your IoT Edge Solution files.
 
-1. **Run the Azure IoT Edge Dev Container**
+1. **Run the IoT Edge Dev Container**
 
     Before you run the container, you will need to create a local folder to store your IoT Edge solution files.
     
