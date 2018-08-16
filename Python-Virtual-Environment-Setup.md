@@ -10,7 +10,7 @@ You can run `iotedgedev` inside a Python Virtual Environment.
 
     `virtualenv venv`
 
-    > venv is just a env name that can be anything you want, but we recommend sticking with venv because the .gitignore file excludes it.
+    > `venv` is just a env name that can be anything you want, but we recommend sticking with venv because the .gitignore file excludes it.
 
 1. Activate the virtualenv
 

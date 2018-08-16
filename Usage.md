@@ -57,7 +57,7 @@ The settings used for this module are stored in a .env file in the root of your 
 iotedgedev build --deploy
 ```
 
-The- `build` command will build each module in the `modules` folder and push it to your container registry.  The- `--deploy` command will apply the generated `config/deployment.json` configuration file to your IoT Edge device.  You could also call `deploy` directly with `iotedgedev deploy`.
+The `build` command will build each module in the `modules` folder and push it to your container registry.  The- `--deploy` command will apply the generated `config/deployment.json` configuration file to your IoT Edge device.  You could also call `deploy` directly with `iotedgedev deploy`.
 
 You can configure what modules will be built and deployed by using the deployment manifest template (deployment.template.json file in the solution root folder by default) and the `BYPASS_MODULES` environment variable in the `.env` file. You can configure which Dockerfiles get built and deployed by using the `ACTIVE_DOCKER_PLATFORMS` environment variable.
 

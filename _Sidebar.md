@@ -1,15 +1,12 @@
 * [Home](home)
-* [Quickstart](quickstart)
-* [Overview](overview)
-* Setup
-    * [Azure Setup](azure-setup)
-    * [Dev Machine Setup](dev-machine-setup)
-* [Usage](usage)
-* Commands
-    * [Command List](command-list)
-    * [Tips](command-tips)
-* [Migration Guides for Public Preview Users](migration-guides)
+* Dev Machine Setup
+    * [Quickstart with IoT Edge Dev Container](quickstart)
+    * [Manual Setup](dev-machine-setup)
+* [Azure Setup](azure-setup)
 * [IoT Edge Device Setup](iot-edge-device-setup)
+* [Usage](usage)
+* [Command List](command-list)
+* [Migration Guides for Public Preview Users](migration-guides)
 * [Python Virtual Environment Setup](python-virtual-environment-setup)
 * [Test Coverage](test-coverage)
 * [Troubleshooting](troubleshooting)
