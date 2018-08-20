@@ -4,7 +4,7 @@ The following will show you how to setup your Azure Resources via the CLI instea
 
 First, create a solution with the following command:
 
-`iotedgedev create edgesolution1`
+`iotedgedev new edgesolution1`
 
 Then, `cd` into that solution:
 

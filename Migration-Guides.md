@@ -1,18 +1,10 @@
 IoT Edge Dev Tool 1.0.0 provides support for the GA release of Azure IoT Edge and other new features, while on the other hand, introduces some breaking changes to better serve these new features. If you have used IoT Edge Dev Tool during the Azure IoT Edge public preview, this document will help you migrate your code and workflow to IoT Edge Dev Tool 1.0.0.
 
+### Retirement of `iotedgectl`
+With the GA release of Azure IoT Edge, iotedgectl (a.k.a, [azure-iot-edge-runtime-ctl](https://pypi.org/project/azure-iot-edge-runtime-ctl/)) is retired. In IoT Edge Dev Tool 1.0.0, we replace `iotedgectl` with the IoT Edge Simulator provided by the [iotedgehubdev CLI](https://pypi.org/project/iotedgehubdev/). The `setup`, `start`, and `stop` commands will now control IoT Edge Simulator instead.
+
 ### Updated command list and options
-During the public preview, there are three CLI styles in IoT Edge Dev Tool:
-* **iotedgedev *verb* --*parameter***, for example, `iotedgedev monitor --timeout 100`
-* **iotedgedev *noun* --*verb* --*parameter***, for example, `iotedgedev modules --add filtermodule --template csharp`
-* **iotedgedev --*verb***, for example, `iotedgedev --set-config`
-
-The problems with these 3 styles are:
-* They are just inconsistent.
-* For the second style, users would see the verb shown together with the parameter in help messages, for example:
-![image](https://user-images.githubusercontent.com/716650/43530980-6097bb68-95e1-11e8-96f6-15db9cf8d1dc.png)
-This is little bit confusing since the verbs (`--add`, `--build`, `--push`, `--deploy`) should be at the same level as the command (`modules`) instead of the parameters (`--template`, `--no-build`). In addition, most of the parameters only work with specific verbs. For example, the `--template` parameter only works when `--add` is specified. If more operations are added to a command in the future, users would see more irrelevant parameters.
-
-Inspired by the scheme of Docker CLI, IoT Edge Dev Tool 1.0.0 comes with a new CLI UX. All commands are organized into four categories: `docker`, `iothub`, `simulator`, and `solution`. The general style is **iotedgedev _category_ _command_ --_parameter_**. For some frequently used commands, there is also an **iotedgedev _command_ --_parameter_** style shortcut (only if the shortcut won't cause confusion, similar to the relationship between `docker logs` and `docker container logs`). The shortcuts also add backward compatibility with some public preview style commands.
+IoT Edge Dev Tool 1.0.0 comes with a new CLI UX. All commands are organized into four categories: `docker`, `iothub`, `simulator`, and `solution`. The general style is **iotedgedev _category_ _command_ --_parameter_**. For some frequently used commands, there is also an **iotedgedev _command_ --_parameter_** style shortcut (only if the shortcut won't cause confusion, similar to the relationship between `docker logs` and `docker container logs`). The shortcuts also add backward compatibility with some public preview style commands.
 
 Here is what you would see when you type `iotedgedev --help` (shortcuts are intentionally listed before the categories):
 ![image](https://user-images.githubusercontent.com/716650/43531276-05dddee0-95e2-11e8-924c-2d267fa48e4d.png)
@@ -73,8 +65,5 @@ With the full support of deployment manifest template for module management, IoT
 1. The module name is not in `BYPASS_MODULES`, and the platform is in `ACTIVE_DOCKER_PLATFORMS`.
 
 The default value of `BYPASS_MODULES` and `ACTIVE_DOCKER_PLATFORM` are both `""`, which means you only need to update the deployment manifest template to specify which Dockerfiles to build. Although this will serve most requirements, you are free to update `BYPASS_MODULES` and `ACTIVE_DOCKER_PLATFORM` for your specific scenarios.
-
-### Retirement of `iotedgectl`
-With the GA release of Azure IoT Edge, iotedgectl (a.k.a, [azure-iot-edge-runtime-ctl](https://pypi.org/project/azure-iot-edge-runtime-ctl/)) is retired. In IoT Edge Dev Tool 1.0.0, we replace `iotedgectl` with the IoT Edge Simulator provided by the [iotedgehubdev CLI](https://pypi.org/project/iotedgehubdev/). The `setup`, `start`, and `stop` commands will now control IoT Edge Simulator instead.
 
 ### Misc

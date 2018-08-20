@@ -73,7 +73,7 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 1. (For C# module and C# Azure Functions module development only) Install **[.NET Core SDK](https://www.microsoft.com/net/download)**
     - You need .NET Core SDK 2.1 or later to run it on ARM.
 
-1. (For Python module development only): Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
+1. (For Python module development only) Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
 
     ```
     pip install -U cookiecutter

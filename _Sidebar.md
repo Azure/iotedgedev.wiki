@@ -6,8 +6,9 @@
 * [Edge Device Setup](edge-device-setup)
 * [Usage](usage)
 * [Command List](command-list)
-* [Migration Guides for Public Preview Users](migration-guides)
 * [Python Virtual Environment Setup](python-virtual-environment-setup)
 * [Test Coverage](test-coverage)
 * [Troubleshooting](troubleshooting)
 * [Contributing](https://github.com/Azure/iotedgedev/blob/master/CONTRIBUTING.md)
+* Misc
+    * [Migration Guides for Public Preview Users](migration-guides)
