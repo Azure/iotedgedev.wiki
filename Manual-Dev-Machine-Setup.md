@@ -26,20 +26,6 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 
     - For Python < 3.5 users, Node.js is required for the `iotedgedev monitor` command, which uses the Node.js package: `iothub-explorer monitor-events`.
     - Install `iothub-explorer` package: `npm i -g iothub-explorer`
-        
-1. Install extra system dependencies
-
-    1. macOS:
-        ```
-        sudo easy_install pip
-        brew install libffi
-        ```
-
-    1. Raspberry Pi:
-        ```
-        sudo pip install --upgrade setuptools pip
-        sudo apt install python2.7-dev libffi-dev libssl-dev -y
-        ```
 
 1. Install **`iotedgedev`**
 

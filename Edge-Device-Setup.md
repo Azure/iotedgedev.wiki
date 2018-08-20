@@ -11,14 +11,6 @@ Having said that, there's nothing stopping you from deploying `iotedgedev` to yo
 
 ### Raspberry Pi
 
-Whether you use `iotedgedev` or directly use `iotedgecgtl` on the Raspberry Pi, you will still need to run the following commands before you run the IoT Edge Runtime.
-
-```
-sudo pip install --upgrade setuptools pip
-sudo apt install python2.7-dev libffi-dev libssl-dev -y
-sudo pip install -U azure-iot-edge-runtime-ctl
-```
-
 ##### Config Changes
 If you are running on Raspberry Pi you need to use the arm32v7 Dockerfile. Open `deployment.template.json`, find the `filtermodule` line and replace `amd64` with `arm32v7`. 
 
