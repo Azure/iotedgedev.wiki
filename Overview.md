@@ -22,7 +22,7 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
 1. **Create Solution**: Create a new IoT Edge Solution that includes a sample module and all the the required configuration files.
 
     ```
-    iotedgedev create edgesolution`
+    iotedgedev new edgesolution`
     cd edgesolution
     ```
 

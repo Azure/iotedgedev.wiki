@@ -30,11 +30,11 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     `iotedgedev init`
 
-    > `iotedgedev init` will run both `iotedgedev create .` and `iotedgedev iothub setup`, which will create a solution and setup your Azure resources in a single command.
+    > `iotedgedev init` will run both `iotedgedev new .` and `iotedgedev iothub setup`, which will create a new solution and setup your Azure resources in a single command.
 
 1. **Add modules to IoT Edge Solution**
 
-    > `iotedgedev create .` will add a default C# `filtermodule` to the solution. You can add more modules with:
+    > `iotedgedev new .` will add a default C# `filtermodule` to the solution. You can add more modules with:
 
     `iotedgedev add modulename --template csharp`
     

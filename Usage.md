@@ -7,7 +7,7 @@ The following command will setup the folder structure required for this module
 > Replace `edgesolution1` with the name of your solution.  Use `.` to create in the current folder.
 
 ```
-iotedgedev create edgesolution1
+iotedgedev new edgesolution1
 cd edgesolution1
 ```
 
@@ -85,7 +85,7 @@ npm i -g iothub-explorer
 
 ### Step 6: Create a new Module
 
-By default, IoT Edge Dev Tool will add a C# module named `filtermodule` when you create the solution (this behavior can be changed with the `--module/-m` and `--template/-t` options of the `iotedgedev create` command). After you have everything running from the IoT Edge Tool solution template, you may want to add new modules to the solution. Here's how you do that:
+By default, IoT Edge Dev Tool will add a C# module named `filtermodule` when you create the solution (this behavior can be changed with the `--module/-m` and `--template/-t` options of the `iotedgedev new` command). After you have everything running from the IoT Edge Tool solution template, you may want to add new modules to the solution. Here's how you do that:
 
 1. Install the module scaffolding tools and templates
     1. For C# modules and C# Functions modules, install [.NET Core SDK](https://www.microsoft.com/net/download).
