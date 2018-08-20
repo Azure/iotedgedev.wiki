@@ -12,20 +12,19 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
         - By default, you need `sudo` to run `docker` commands. If you want to avoid this, please follow the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user).
         
 1. Install **Python 2.7+ or Python 3.6+** and **pip** (Python 3.6 is preferred)
-    - Windows - [Install from Python's website](https://www.python.org/downloads/)
-    - Linux - `sudo apt install python-pip` or `sudo apt install python3-pip`
+    - Windows: [Install from Python's website](https://www.python.org/downloads/)
+    - Linux: `sudo apt install python-pip` or `sudo apt install python3-pip`
     
 1. Install **[Azure CLI 2.0](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli?view=azure-cli-latest)**
 
-1. (Python >= 3.5 only) Install **[Azure CLI IoT extension](https://github.com/Azure/azure-iot-cli-extension/)**
+1. Install **[Azure CLI IoT extension](https://github.com/Azure/azure-iot-cli-extension/)**
 
     - New Install: `az extension add --name azure-cli-iot-ext`
     - Update Install: `az extension update --name azure-cli-iot-ext`
 
 1. (Python < 3.5 only) Install **[Node.js](https://nodejs.org/en/download/)** and the **`iothub-explorer`** package
 
-    - For Python < 3.5 users, Node.js is required for the `iotedgedev monitor` command, which uses the Node.js package: `iothub-explorer monitor-events`.
-    - Install `iothub-explorer` package: `npm i -g iothub-explorer`
+    - uamqp, which is needed by Azure CLI IoT extension for monitoring messages, is not supported in Python < 3.5. For Python < 3.5 users, please install [Node.js](https://nodejs.org/en/download/) and the `iothub-explorer` Node.js package: `npm i -g iothub-explorer`
 
 1. Install **`iotedgedev`**
 
