@@ -1,6 +1,5 @@
 This module has been tested with the following:
 - Windows 10 April 2018 Update
-- Windows Subsystem for Linux, Ubuntu 16.04
 - Ubuntu 16.04
 - macOS High Sierra 10.13.6
 - Raspberry Pi with Raspbian Stretch

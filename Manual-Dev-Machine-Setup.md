@@ -7,25 +7,6 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 1. Install **[Docker](https://docs.docker.com/engine/installation/)**
     - Windows    
         > Be sure to check whether you are running in Linux container mode or Windows container mode.
-
-    - Windows Subsystem for Linux (WSL)
-
-        > Here's a video that shows you how to setup WSL: https://www.youtube.com/watch?v=k5ZtTmHgs_8
-
-        1. **Do not** install Docker in WSL, you can use Docker on your Windows machine by modifying the path.
-        1. In Docker Settings/General, Check "Expose Daemon on tcp:// without TLS"
-        1. Execute the following in a Bash terminal. This will make `docker` available in your Bash terminal.
-            
-            ```
-            echo "PATH=\"$PATH:$HOME/bin:$HOME/.local/bin:/mnt/c/Program\ Files/Docker/Docker/resources/bin\"" >> ~/.bashrc
-            echo "alias docker=docker.exe" >> ~/.bashrc
-            echo "alias docker-machine=docker-machine.exe" >> ~/.bashrc
-            echo "alias docker-compose=docker-compose.exe" >> ~/.bashrc
-            echo "export DOCKER_HOST='tcp://localhost:2375'" >> ~/.bashrc
-            source ~/.bashrc
-
-            sudo sh -c "echo Defaults  env_keep += \"DOCKER_HOST\" >> /etc/sudoers.d/docker"
-            ```
     - Linux
         - We've seen some issues with docker.io. If Edge doesn't run for you, then try installing Docker CE directly instead of via docker.io. Use the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
         - By default, you need `sudo` to run `docker` commands. If you want to avoid this, please follow the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user).

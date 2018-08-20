@@ -8,11 +8,10 @@
 
 1. `('Connection aborted.', error(2, 'No such file or directory'))`
 
-    This means that you have likely do not have `DOCKER_HOST` Environment Variable set.  If you are running WSL, then please see the Dev Machine Setup steps above. You have to write `DOCKER_HOST` to your ~/.bashrc file.
+    This means that you have likely do not have `DOCKER_HOST` Environment Variable set.
 
     ```
-    ERROR: Could not login to Container Registry. Please verify your credentials in CONTAINER_REGISTRY_ environment variables. 
-    If you are using WSL, then please set DOCKER_HOST Environment Variable. See the [IoT Edge Dev Tool readme](https://aka.ms/iotedgedev) for full instructions.
+    ERROR: Could not login to Container Registry. Please verify your credentials in CONTAINER_REGISTRY_ environment variables.
     ```
 
     ```
