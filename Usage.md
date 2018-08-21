@@ -91,7 +91,7 @@ By default, IoT Edge Dev Tool will add a C# module named `filtermodule` when you
     1. For C# modules and C# Functions modules, install [.NET Core SDK](https://www.microsoft.com/net/download).
         - You need .NET Core SDK 2.1 or later to run it on ARM.
         - C# modules and C# Functions modules scaffolding is based on the [dotnet new template engine](https://docs.microsoft.com/en-us/dotnet/core/tools/custom-templates) coming with the .NET Core SDK. IoT Edge Dev Tool will install the templates automatically.
-    1. For Python modules, install **[Cookiecutter](https://github.com/audreyr/cookiecutter): `pip install -U cookiecutter`
+    1. For Python modules, install [Cookiecutter](https://github.com/audreyr/cookiecutter): `pip install -U cookiecutter`
         - IoT Edge Dev Tool will install the Python module templates automatically.
     1. For Node.js modules, install [Yeoman](http://yeoman.io/) and [Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module): `npm i -g yo generator-azure-iot-edge-module`
 

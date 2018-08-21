@@ -4,7 +4,6 @@
     * [Manual Setup](manual-dev-machine-setup)
 * [Azure Setup](azure-setup)
 * [Edge Device Setup](edge-device-setup)
-* [Usage](usage)
 * [Command List](command-list)
 * [Python Virtual Environment Setup](python-virtual-environment-setup)
 * [Test Coverage](test-coverage)

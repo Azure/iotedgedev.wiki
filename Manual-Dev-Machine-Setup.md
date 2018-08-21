@@ -36,17 +36,19 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     pip install -U iotedgedev
     ```
 
-1. (For C# module and C# Azure Functions module development only) Install **[.NET Core SDK](https://www.microsoft.com/net/download)**
-    - You need .NET Core SDK 2.1 or later to run it on ARM.
-
-1. (For Python module development only) Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
-
+1. Install module dependencies
+    ##### C# module and C# Azure Functions module
+    Install **[.NET Core SDK](https://www.microsoft.com/net/download)**.
+    > You need .NET Core SDK 2.1 or later to run it on ARM.
+    
+    ##### Python module
+    Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
     ```
     pip install -U cookiecutter
     ```
 
-1. (For Node.js module development only) Install **[Node.js](https://nodejs.org/en/download/)**, **[Yeoman](http://yeoman.io/)** and **[Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module)**
-
+    ##### Node.js module
+    Install **[Node.js](https://nodejs.org/en/download/)**, **[Yeoman](http://yeoman.io/)** and **[Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module)**
     ```
     npm i -g yo generator-azure-iot-edge-module
     ```

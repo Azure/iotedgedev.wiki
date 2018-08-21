@@ -7,13 +7,72 @@ With the GA release of Azure IoT Edge, iotedgectl (a.k.a, [azure-iot-edge-runtim
 IoT Edge Dev Tool 1.0.0 comes with a new CLI UX. All commands are organized into four categories: `docker`, `iothub`, `simulator`, and `solution`. The general style is **iotedgedev _category_ _command_ --_parameter_**. For some frequently used commands, there is also an **iotedgedev _command_ --_parameter_** style shortcut (only if the shortcut won't cause confusion, similar to the relationship between `docker logs` and `docker container logs`). The shortcuts also add backward compatibility with some public preview style commands.
 
 Here is what you would see when you type `iotedgedev --help` (shortcuts are intentionally listed before the categories):
-![image](https://user-images.githubusercontent.com/716650/43531276-05dddee0-95e2-11e8-924c-2d267fa48e4d.png)
+
+```
+$ iotedgedev --help
+Usage: iotedgedev [OPTIONS] COMMAND [ARGS]...
+
+Options:
+  --version   Show the version and exit.
+  -h, --help  Show this message and exit.
+
+Commands:
+  add        Add a new module to the solution
+  build      Build the solution
+  deploy     Deploy solution to IoT Edge device
+  genconfig  Expand environment variables and placeholders in *.template.json
+             and copy to config folder
+  log        Open a new terminal window for EdgeAgent, EdgeHub and each edge
+             module and save to LOGS_PATH
+  monitor    Monitor messages from IoT Edge device to IoT Hub
+  new        Create a new IoT Edge solution
+  push       Push module images to container registry
+  setup      Setup IoT Edge simulator. This must be done before starting
+  start      Start IoT Edge simulator
+  stop       Stop IoT Edge simulator
+  docker     Manage Docker
+  iothub     Manage IoT Hub and IoT Edge devices
+  simulator  Manage IoT Edge simulator
+  solution   Manage IoT Edge solutions
+```
 
 Here is the help message for a category:
-![image](https://user-images.githubusercontent.com/716650/43531829-4639af04-95e3-11e8-9d7b-a89cbcf14151.png)
+
+```
+$ iotedgedev solution --help
+Usage: iotedgedev solution [OPTIONS] COMMAND [ARGS]...
+
+  Manage IoT Edge solutions
+
+Options:
+  -h, --help  Show this message and exit.
+
+Commands:
+  add        Add a new module to the solution
+  build      Build the solution
+  deploy     Deploy solution to IoT Edge device
+  e2e        Push, deploy, start, monitor
+  genconfig  Expand environment variables and placeholders in *.template.json
+             and copy to config folder
+  init       Create a new IoT Edge solution and provision Azure resources
+  new        Create a new IoT Edge solution
+  push       Push module images to container registry
+```
 
 Here is the help message for a specific command. Only the parameters relevant to the command are listed. In addition, parameter shortcuts are also added, like `-t` below for `--template`, whenever possible.
-![image](https://user-images.githubusercontent.com/716650/43531411-47f65186-95e2-11e8-9961-ed8d2c9fd32e.png)
+
+```
+$ iotedgedev solution add --help
+Usage: iotedgedev solution add [OPTIONS] NAME
+
+  Add a new module to the solution, where NAME is the module name
+
+Options:
+  -t, --template [csharp|nodejs|python|csharpfunction]
+                                  Specify the template used to create the new
+                                  module  [default: csharp; required]
+  -h, --help                      Show this message and exit.
+```
 
 Below is a full table of the public preview commands, new commands, and shortcuts (if applicable):
 
