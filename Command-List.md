@@ -10,13 +10,13 @@ Options:
 Commands:
   add        Add a new module to the solution
   build      Build the solution
-  create     Create a new IoT Edge solution
   deploy     Deploy solution to IoT Edge device
   genconfig  Expand environment variables and placeholders in *.template.json
              and copy to config folder
   log        Open a new terminal window for EdgeAgent, EdgeHub and each edge
              module and save to LOGS_PATH
   monitor    Monitor messages from IoT Edge device to IoT Hub
+  new        Create a new IoT Edge solution
   push       Push module images to container registry
   setup      Setup IoT Edge simulator. This must be done before starting
   start      Start IoT Edge simulator
@@ -49,21 +49,6 @@ Options:
   -d, --deploy  Deploy modules to Edge device using deployment.json in the
                 config folder  [default: False]
   -h, --help    Show this message and exit.
-```
-**iotedgedev create**
-```
-Usage: iotedgedev create [OPTIONS] NAME
-
-  Create a new IoT Edge solution, where NAME is the solution folder name.
-  Use "." as NAME to create in the current folder.
-
-Options:
-  -m, --module TEXT               Specify the name of the default module
-                                  [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
-                                  Specify the template used to create the
-                                  default module  [default: csharp]
-  -h, --help                      Show this message and exit.
 ```
 **iotedgedev deploy**
 ```
@@ -108,6 +93,21 @@ Usage: iotedgedev monitor [OPTIONS]
 Options:
   -t, --timeout TEXT  Specify number of seconds to monitor for messages
   -h, --help          Show this message and exit.
+```
+**iotedgedev new**
+```
+Usage: iotedgedev new [OPTIONS] NAME
+
+  Create a new IoT Edge solution, where NAME is the solution folder name.
+  Use "." as NAME to create in the current folder.
+
+Options:
+  -m, --module TEXT               Specify the name of the default module
+                                  [default: filtermodule]
+  -t, --template [csharp|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -h, --help                      Show this message and exit.
 ```
 **iotedgedev push**
 ```
@@ -352,12 +352,12 @@ Options:
 Commands:
   add        Add a new module to the solution
   build      Build the solution
-  create     Create a new IoT Edge solution
   deploy     Deploy solution to IoT Edge device
   e2e        Push, deploy, start, monitor
   genconfig  Expand environment variables and placeholders in *.template.json
              and copy to config folder
   init       Create a new IoT Edge solution and provision Azure resources
+  new        Create a new IoT Edge solution
   push       Push module images to container registry
 ```
 **iotedgedev solution add**
@@ -396,21 +396,6 @@ Options:
                 config folder  [default: False]
   -h, --help    Show this message and exit.
 ```
-**iotedgedev solution create**
-```
-Usage: iotedgedev solution create [OPTIONS] NAME
-
-  Create a new IoT Edge solution, where NAME is the solution folder name.
-  Use "." as NAME to create in the current folder.
-
-Options:
-  -m, --module TEXT               Specify the name of the default module
-                                  [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
-                                  Specify the template used to create the
-                                  default module  [default: csharp]
-  -h, --help                      Show this message and exit.
-```
 **iotedgedev solution deploy**
 ```
 Usage: iotedgedev solution deploy [OPTIONS]
@@ -447,6 +432,21 @@ Usage: iotedgedev solution init [OPTIONS]
 
 Options:
   -h, --help  Show this message and exit.
+```
+**iotedgedev solution new**
+```
+Usage: iotedgedev solution new [OPTIONS] NAME
+
+  Create a new IoT Edge solution, where NAME is the solution folder name.
+  Use "." as NAME to create in the current folder.
+
+Options:
+  -m, --module TEXT               Specify the name of the default module
+                                  [default: filtermodule]
+  -t, --template [csharp|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -h, --help                      Show this message and exit.
 ```
 **iotedgedev solution push**
 ```
