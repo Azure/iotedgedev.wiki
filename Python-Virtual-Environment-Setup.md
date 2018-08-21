@@ -18,9 +18,9 @@ You can run `iotedgedev` inside a Python Virtual Environment.
 
     Posix: `source venv/bin/activate`
 
-1. Install Dependencies
+1. Install dependencies
 
-    Continue with the instructions above starting with the [Dev Machine Setup](dev-machine-setup) -> Install Dependencies.
+    Continue with the instructions above starting with the [Manual Dev Machine Setup](manual-dev-machine-setup) -> Install Dependencies.
 
 1. Deactivate the virtualenv
 

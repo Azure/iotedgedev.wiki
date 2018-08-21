@@ -1,4 +1,4 @@
-Here is what you need to do to get Azure IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine manually.
+Here is what you need to do to get Azure IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine manually instead of using the IoT Edge Dev Container.
 
 If you are using a separate Edge device, like a Raspberry Pi, you do not need to run all of these steps on your IoT Edge device, you can install and setup Edge runtime directly on the device. See the [Edge Device Setup](edge-device-setup) wiki page for more information on setting up your Edge device.
 
@@ -11,7 +11,7 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
         - We've seen some issues with docker.io. If Edge doesn't run for you, then try installing Docker CE directly instead of via docker.io. Use the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
         - By default, you need `sudo` to run `docker` commands. If you want to avoid this, please follow the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user).
         
-1. Install **Python 2.7+ or Python 3.6+** and **pip** (Python 3.6 is preferred)
+1. Install **Python 2.7+ or Python 3.6+** and **pip** (Python 3.6 is recommended)
     - Windows: [Install from Python's website](https://www.python.org/downloads/)
     - Linux: `sudo apt install python-pip` or `sudo apt install python3-pip`
     
