@@ -31,18 +31,20 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     `iotedgedev init`
 
     > `iotedgedev init` will run both `iotedgedev new .` and `iotedgedev iothub setup`, which will create a new solution and setup your Azure resources in a single command.
+    
+    > If you want to use your existing IoT Hub and IoT Edge device, you can run `iotedgedev new .`, and update the `.env` file with the IoT Hub connection string and IoT Edge device connection string. `iotedgedev new .` will add a default C# `filtermodule` to the solution. To customize this behavior, use `iotedgedev new . --module <module-name> --template <template>`
 
 1. **Add modules to IoT Edge solution**
 
-    > `iotedgedev new .` will add a default C# `filtermodule` to the solution. You can add more modules with: `iotedgedev add modulename --template csharp`
+    `iotedgedev add <module-name> --template <template>`
     
     > Currently the available template values are `csharp`, `nodejs`, `python`, `csharpfunction`. We are working on supporting more templates.
 
-1. **Build IoT Edge modules**
+1. **Build IoT Edge module images**
 
     `iotedgedev build`
  
-1. **Setup the IoT Edge Simulator**
+1. **Setup the [IoT Edge Simulator]((https://pypi.org/project/iotedgehubdev/).)**
 
     `iotedgedev setup`
 
@@ -59,7 +61,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     `iotedgedev stop`
 
-1. **Push IoT Edge modules**
+1. **Push IoT Edge module images**
 
     `iotedgedev push`
 
@@ -68,6 +70,6 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     `iotedgedev deploy`
     > You can also combine push and deploy with `iotedgedev push --deploy`
 
-1. **Monitor Messages sent from IoT Edge Runtime to IoT Hub**
+1. **Monitor messages sent from IoT Edge Runtime to IoT Hub**
 
     `iotedgedev monitor`
