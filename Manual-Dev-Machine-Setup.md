@@ -26,6 +26,12 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 
     - uamqp, which is needed by Azure CLI IoT extension for monitoring messages, is not supported in Python < 3.5. For Python < 3.5 users, please install [Node.js](https://nodejs.org/en/download/) and the `iothub-explorer` Node.js package: `npm i -g iothub-explorer`
 
+1. (Raspberry Pi only) Install extra system dependencies
+
+    ```
+    sudo apt-get install python2.7-dev libffi-dev libssl-dev -y
+    ```
+
 1. Install **`iotedgedev`**
 
     > You do not need to run this on the Edge device. See the [Edge Device Setup](edge-device-setup) page for more information on setting up your Edge device.
