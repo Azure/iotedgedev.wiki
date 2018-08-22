@@ -53,4 +53,4 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     npm i -g yo generator-azure-iot-edge-module
     ```
 
-1. Follow Step 3 and later in [Quickstart with IoT Edge Dev Container](quickstart-with-iot-edge-dev-container)
+1. Follow Step 3 and later in [Quickstart with IoT Edge Dev Container](quickstart-with-iot-edge-dev-container) to learn the usage of IoT Edge Dev Tool
