@@ -45,7 +45,7 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 1. Install module dependencies
     ##### C# module and C# Azure Functions module
     Install **[.NET Core SDK](https://www.microsoft.com/net/download)**.
-    > You need .NET Core SDK 2.1 or later to run it on ARM.
+    > You need .NET Core SDK 2.1 or later to run it on ARM. There is no official document on installing .NET Core SDK 2.1 on ARM yet, but you can follow the [ARM32v7 Dockerfile](https://github.com/dotnet/dotnet-docker/blob/master/2.1/sdk/stretch/arm32v7/Dockerfile).
     
     ##### Python module
     Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
