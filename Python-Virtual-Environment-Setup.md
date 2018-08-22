@@ -6,11 +6,9 @@ You can run IoT Edge Dev Tool inside a [Python Virtual Environment](https://docs
 
 1. Create a virtual environment
 
-    Execute the following from the root of this repository.
-
     `virtualenv venv`
 
-    > `venv` is just a env name that can be anything you want, but we recommend sticking with `venv` because the .gitignore file excludes it.
+    > `venv` is just a env name that can be anything you want, but we recommend sticking with `venv` if you want to contribute to IoT Edge Dev Tool because the `.gitignore` file excludes it.
 
     > To create a virtual environment with a Python version different with your system default, just use the `--python/-p` option to specify the Python executable path, *e.g.*:
     > ```
