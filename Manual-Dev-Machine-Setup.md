@@ -32,7 +32,11 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     sudo apt-get install python2.7-dev libffi-dev libssl-dev -y
     ```
 
-1. (Linux only) Install [Docker Compose](https://docs.docker.com/compose/install/).
+1. (Linux only) Install [Docker Compose](https://docs.docker.com/compose/)
+
+    ```
+    pip install -U docker-compose
+    ```
 
 1. Install **`iotedgedev`**
 
