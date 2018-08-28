@@ -46,6 +46,6 @@ Instead of using a cloud based container registry, you can use a local Docker re
 1. Set `CONTAINER_REGISTRY_SERVER` in `.env` file to `localhost:5000`. You can enter a different port if you'd like to.
 1. Add `localhost:5000` and `127.0.0.1:5000` to Docker -> Settings -> Daemon -> Insecure Registries
 
-> In the latest `iotedgedev` build, Step 2 above hasn't been required. But, if you run into issues, you may want to try adding those Insecure Registries.
+> In the latest IoT Edge Dev Tool, Step 2 above hasn't been required. But, if you run into issues, you may want to try adding those Insecure Registries.
 
 IoT Edge Dev Tool will look for `localhost` in your setting and take care of the rest for you.
