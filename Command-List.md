@@ -13,7 +13,8 @@ Commands:
   deploy     Deploy solution to IoT Edge device
   genconfig  Expand environment variables and placeholders in *.template.json
              and copy to config folder
-  log        Open a new terminal window for EdgeAgent, EdgeHub and each edge
+  init       Create a new IoT Edge solution and provision Azure resources
+  log        Open a new terminal window for EdgeAgent, EdgeHub and each Edge
              module and save to LOGS_PATH
   monitor    Monitor messages from IoT Edge device to IoT Hub
   new        Create a new IoT Edge solution
@@ -69,15 +70,29 @@ Usage: iotedgedev genconfig [OPTIONS]
 Options:
   -h, --help  Show this message and exit.
 ```
+**iotedgedev init**
+```
+Usage: iotedgedev init [OPTIONS]
+
+  Create a new IoT Edge solution and provision Azure resources
+
+Options:
+  -m, --module TEXT               Specify the name of the default module
+                                  [default: filtermodule]
+  -t, --template [csharp|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -h, --help                      Show this message and exit.
+```
 **iotedgedev log**
 ```
 Usage: iotedgedev log [OPTIONS]
 
-  Open a new terminal window for EdgeAgent, EdgeHub and each edge module and
+  Open a new terminal window for EdgeAgent, EdgeHub and each Edge module and
   save to LOGS_PATH. You can configure the terminal command with LOGS_CMD.
 
 Options:
-  -l, --show  Open a new terminal window for EdgeAgent, EdgeHub and each edge
+  -l, --show  Open a new terminal window for EdgeAgent, EdgeHub and each Edge
               module. You can configure the terminal command with LOGS_CMD.
               [default: False]
   -s, --save  Save EdgeAgent, EdgeHub and each Edge module logs to LOGS_PATH.
@@ -130,7 +145,7 @@ Usage: iotedgedev setup [OPTIONS]
 
 Options:
   -g, --gateway-host TEXT  GatewayHostName value for the module to connect.
-                           [default: RayFang-HP-Z440.corp.microsoft.com]
+                           [default: <your hostname>]
   -h, --help               Show this message and exit.
 ```
 **iotedgedev start**
@@ -142,6 +157,8 @@ Usage: iotedgedev start [OPTIONS]
   `iotedgedev simulator start -i input1,input2 [-p 53000]`
 
 Options:
+  -u, --setup         Setup IoT Edge simulator before starting.  [default:
+                      False]
   -s, --solution      Start IoT Edge simulator in solution mode using the
                       deployment.json in config folder.  [default: False]
   -v, --verbose       Show the solution container logs.  [default: False]
@@ -174,7 +191,7 @@ Options:
 
 Commands:
   clean  Remove all the containers and images
-  log    Open a new terminal window for EdgeAgent, EdgeHub and each edge
+  log    Open a new terminal window for EdgeAgent, EdgeHub and each Edge
          module and save to LOGS_PATH
   setup  Pull Edge runtime images from MCR and push to your specified
          container registry
@@ -196,11 +213,11 @@ Options:
 ```
 Usage: iotedgedev docker log [OPTIONS]
 
-  Open a new terminal window for EdgeAgent, EdgeHub and each edge module and
+  Open a new terminal window for EdgeAgent, EdgeHub and each Edge module and
   save to LOGS_PATH. You can configure the terminal command with LOGS_CMD.
 
 Options:
-  -l, --show  Open a new terminal window for EdgeAgent, EdgeHub and each edge
+  -l, --show  Open a new terminal window for EdgeAgent, EdgeHub and each Edge
               module. You can configure the terminal command with LOGS_CMD.
               [default: False]
   -s, --save  Save EdgeAgent, EdgeHub and each Edge module logs to LOGS_PATH.
@@ -307,7 +324,7 @@ Usage: iotedgedev simulator setup [OPTIONS]
 
 Options:
   -g, --gateway-host TEXT  GatewayHostName value for the module to connect.
-                           [default: RayFang-HP-Z440.corp.microsoft.com]
+                           [default: <your hostname>]
   -h, --help               Show this message and exit.
 ```
 **iotedgedev simulator start**
@@ -319,6 +336,8 @@ Usage: iotedgedev simulator start [OPTIONS]
   `iotedgedev simulator start -i input1,input2 [-p 53000]`
 
 Options:
+  -u, --setup         Setup IoT Edge simulator before starting.  [default:
+                      False]
   -s, --solution      Start IoT Edge simulator in solution mode using the
                       deployment.json in config folder.  [default: False]
   -v, --verbose       Show the solution container logs.  [default: False]
@@ -431,7 +450,12 @@ Usage: iotedgedev solution init [OPTIONS]
   Create a new IoT Edge solution and provision Azure resources
 
 Options:
-  -h, --help  Show this message and exit.
+  -m, --module TEXT               Specify the name of the default module
+                                  [default: filtermodule]
+  -t, --template [csharp|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -h, --help                      Show this message and exit.
 ```
 **iotedgedev solution new**
 ```
