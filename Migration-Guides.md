@@ -22,7 +22,8 @@ Commands:
   deploy     Deploy solution to IoT Edge device
   genconfig  Expand environment variables and placeholders in *.template.json
              and copy to config folder
-  log        Open a new terminal window for EdgeAgent, EdgeHub and each edge
+  init       Create a new IoT Edge solution and provision Azure resources
+  log        Open a new terminal window for EdgeAgent, EdgeHub and each Edge
              module and save to LOGS_PATH
   monitor    Monitor messages from IoT Edge device to IoT Hub
   new        Create a new IoT Edge solution
