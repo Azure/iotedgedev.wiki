@@ -53,12 +53,12 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
  
 1. **Setup the [IoT Edge Simulator]((https://pypi.org/project/iotedgehubdev/).)**
 
-    `iotedgedev setup`
+    `sudo iotedgedev setup`
 
 1. **Start the IoT Edge Simulator to run the solution**
 
-    `iotedgedev start`
-    > You can also combine setup and start with `iotedgedev start --setup`
+    `sudo iotedgedev start`
+    > You can also combine setup and start with `sudo iotedgedev start --setup`
 
 1. **Monitor messages sent from IoT Edge Simulator to IoT Hub**
 
@@ -66,11 +66,22 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
 1. **Stop the IoT Edge Simulator**
 
-    `iotedgedev stop`
+    `sudo iotedgedev stop`
+    
+    > You can avoid `sudo` if you are running IoT Edge Dev Tool outside Docker container, and:
+    > * You are on Windows or macOS.
+    > * You are on Linux, and you have followed the post-installation steps for Linux to allow running Docker commands without `sudo`.
+    > 
+    > This also applies to other IoT Edge Dev Tool commands.
+
+1. **Setup the IoT Edge Runtime**
+    
+    1. Copy the device connection string from the `DEVICE_CONNECTION_STRING` environment variable in the `.env` file, [Azure Portal](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-register-device-portal#retrieve-the-connection-string), or [Azure CLI](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-register-device-cli#retrieve-the-connection-string).
+    1. Follow [Edge Device Setup](edge-device-setup) to setup and start the IoT Edge Runtime with the copied device connection string
 
 1. **Push IoT Edge module images**
 
-    `iotedgedev push`
+    `sudo iotedgedev push`
 
 1. **Deploy modules to IoT Edge device**
 
