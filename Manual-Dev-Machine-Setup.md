@@ -62,7 +62,8 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     ```
 
     ##### Node.js module
-    Install **[Node.js](https://nodejs.org/en/download/)**, **[Yeoman](http://yeoman.io/)** and **[Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module)**
+    * Install **[Node.js](https://nodejs.org/en/download/)**
+    * Install **[Yeoman](http://yeoman.io/)** and **[Azure IoT Edge Node.js module generator](https://github.com/Azure/generator-azure-iot-edge-module)** packages
     ```
     npm i -g yo generator-azure-iot-edge-module
     ```
