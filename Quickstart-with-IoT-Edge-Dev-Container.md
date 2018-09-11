@@ -12,9 +12,9 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     - Open Docker Settings and setup a Shared Drive that you'll use to store your IoT Edge Solution files.
     - Windows    
-        - Be sure to check whether you are running in Linux container mode or Windows container mode.
+        - Be sure to check whether you are running in Linux container mode or Windows container mode. IoT Edge Dev Tool currently only supports Linux container mode.
     - Linux
-        - We've seen some issues with docker.io. If Edge doesn't run for you, then try installing Docker CE directly instead of via docker.io. Use the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
+        - We've seen some issues with docker.io. If IoT Edge doesn't run for you, then try installing Docker CE directly instead of via docker.io. Use the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
         - By default, you need `sudo` to run `docker` commands. If you want to avoid this, please follow the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user).
 
 1. **Run the IoT Edge Dev Container**
@@ -39,7 +39,9 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     > `iotedgedev init` will run both `iotedgedev new .` and `iotedgedev iothub setup`, which will create a new solution and setup your Azure resources in a single command.
     
-    > If you want to use your existing IoT Hub and IoT Edge device, you can run `iotedgedev new .`, and update the `.env` file with the IoT Hub connection string and IoT Edge device connection string. `iotedgedev new .` will add a default C# `filtermodule` to the solution. To customize this behavior, use `iotedgedev new . --module <module-name> --template <template>`
+    > If you want to use your existing IoT Hub and IoT Edge device, you can run `iotedgedev new .`, and update the `.env` file with the IoT Hub connection string and IoT Edge device connection string.
+    
+    > `iotedgedev init` and `iotedgedev new .` will add a default C# module named `filtermodule` to the solution. To customize this behavior, append the parameters ` --module <module-name> --template <template>`.
 
 1. **Add modules to IoT Edge solution**
 
@@ -49,16 +51,27 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
 1. **Build IoT Edge module images**
 
-    `iotedgedev build`
+    `sudo iotedgedev build`
+
+    > You can avoid `sudo` if you are running IoT Edge Dev Tool outside Docker container, and:
+    > * You are on Windows or macOS.
+    > * You are on Linux, and you have followed the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user) to allow running Docker commands without `sudo`.
  
 1. **Setup the [IoT Edge Simulator]((https://pypi.org/project/iotedgehubdev/).)**
 
     `sudo iotedgedev setup`
 
+    > You can avoid `sudo` if you are on Windows, and running IoT Edge Dev Tool outside Docker container.
+
 1. **Start the IoT Edge Simulator to run the solution**
 
     `sudo iotedgedev start`
+
     > You can also combine setup and start with `sudo iotedgedev start --setup`
+
+    > You can avoid `sudo` if you are running IoT Edge Dev Tool outside Docker container, and:
+    > * You are on Windows or macOS.
+    > * You are on Linux, and you have followed the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user) to allow running Docker commands without `sudo`.
 
 1. **Monitor messages sent from IoT Edge Simulator to IoT Hub**
 
@@ -67,12 +80,10 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 1. **Stop the IoT Edge Simulator**
 
     `sudo iotedgedev stop`
-    
+
     > You can avoid `sudo` if you are running IoT Edge Dev Tool outside Docker container, and:
     > * You are on Windows or macOS.
-    > * You are on Linux, and you have followed the post-installation steps for Linux to allow running Docker commands without `sudo`.
-    > 
-    > This also applies to other IoT Edge Dev Tool commands.
+    > * You are on Linux, and you have followed the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user) to allow running Docker commands without `sudo`.
 
 1. **Setup the IoT Edge Runtime**
     
@@ -82,6 +93,10 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 1. **Push IoT Edge module images**
 
     `sudo iotedgedev push`
+
+    > You can avoid `sudo` if you are running IoT Edge Dev Tool outside Docker container, and:
+    > * You are on Windows or macOS.
+    > * You are on Linux, and you have followed the [post-installation steps for Linux](https://docs.docker.com/install/linux/linux-postinstall/#manage-docker-as-a-non-root-user) to allow running Docker commands without `sudo`.
 
 1. **Deploy modules to IoT Edge device**
 
