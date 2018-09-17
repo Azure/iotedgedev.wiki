@@ -2,13 +2,10 @@ Here is the absolute fastest way to get IoT Edge Dev Tool (aka `iotedgedev`) run
 
 You can use the IoT Edge Dev Tool container to avoid having to install all the dependencies on your local dev machine. The only thing you need to install is Docker. All of the other dev dependencies are included in the container. 
 
-1. **Install [Docker](https://docs.docker.com/engine/installation/)**
+1. **Install [Docker CE](https://docs.docker.com/install/)**
 
-    - Open Docker Settings and setup a Shared Drive that you'll use to store your IoT Edge Solution files.
-    - Windows
-        - Only Linux mode is supported currently.
-    - Linux
-        - Install Docker CE using the [CE install steps](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-docker-ce), or use the [convenience script](https://docs.docker.com/engine/installation/linux/docker-ce/ubuntu/#install-using-the-convenience-script).
+    - Open Docker Settings and setup a Shared Drive that you'll use to store your IoT Edge solution files.
+    - On Windows, currently only Linux mode is supported.
 
 
 1. **Run the IoT Edge Dev Container**
