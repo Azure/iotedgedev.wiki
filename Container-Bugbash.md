@@ -35,7 +35,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see structure of current folder like below:
+    1. You will see structure of current folder like below:
 
     ```
         │  .env
@@ -57,9 +57,9 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
                 │  Program.cs
     ```
 
-    2. Open `.env` file, you should see the `IOTHUB_CONNECTION_STRING` and `DEVICE_CONNECTION_STRING` environment variables filled correctly.
+    2. Open `.env` file, you will see the `IOTHUB_CONNECTION_STRING` and `DEVICE_CONNECTION_STRING` environment variables filled correctly.
     3. Open `deployment.template.json` file   
-        1. You should see below section in the modules section:
+        1. You will see below section in the modules section:
 
         ```
         "filtermodule": {
@@ -83,7 +83,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
         }
         ```
 
-    4. You should see privacy statement like below:
+    4. You will see privacy statement like below:
 
         ```
         Welcome to iotedgedev!
@@ -97,7 +97,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
         You can change your telemetry settings by updating 'collect_telemetry' to 'no' in ~/.iotedgedev/setting.ini
         ```
 
-    5. Open `~/iotedgedev/setting.ini` file in the container, you should see below content:
+    5. Open `~/iotedgedev/setting.ini` file in the container, you will see below content:
         
         ```
         [DEFAULT]
@@ -116,13 +116,13 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-	1. You should see an "ADD COMPLETE" message at the end of the terminal output
+	1. You will see an "ADD COMPLETE" message at the end of the terminal output
     
-    2. You should see module files added to the modules folder
+    2. You will see module files added to the modules folder
 	
-    3. You should see a new section for your newly added module in `deployment.template.json` file's modules section
+    3. You will see a new section for your newly added module in `deployment.template.json` file's modules section
     
-    4. You should see a new route from your newly added module to upstream
+    4. You will see a new route from your newly added module to upstream
 
     </details>
 
@@ -140,9 +140,9 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see a "BUILD COMPLETE" for each module and no error messages in the terminal output.
-	2. Open `config/deployment.json` file, you should see the module image placeholders expanded correctly.
-    3. Run `sudo docker image ls`, you should see the module images you just built.
+    1. You will see a "BUILD COMPLETE" for each module and no error messages in the terminal output.
+	2. Open `config/deployment.json` file, you will see the module image placeholders expanded correctly.
+    3. Run `sudo docker image ls`, you will see the module images you just built.
 
     </details>
 
@@ -155,8 +155,8 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see an "IoT Edge Simulator has been started in solution mode." message at the end of the terminal output
-    2. Run `sudo docker ps`, you should see your modules running as well as an edgeHubDev container
+    1. You will see an "IoT Edge Simulator has been started in solution mode." message at the end of the terminal output
+    2. Run `sudo docker ps`, you will see your modules running as well as an edgeHubDev container
 
     </details>
 
@@ -167,7 +167,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see your expected messages sending to IoT Hub
+    1. You will see your expected messages sending to IoT Hub
 
     </details>
 
@@ -178,8 +178,8 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-	1. You should see an "IoT Edge Simulator has been stopped successfully." message at the end of the terminal output
-    2. Run `sudo docker ps`, you should not see your modules nor the edgeHubDev container running.
+	1. You will see an "IoT Edge Simulator has been stopped successfully." message at the end of the terminal output
+    2. Run `sudo docker ps`, you will not see your modules nor the edgeHubDev container running.
     
     </details>
 
@@ -190,7 +190,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see a "PUSH COMPLETE" message for each module and no error messages in the terminal output.
+    1. You will see a "PUSH COMPLETE" message for each module and no error messages in the terminal output.
     
     </details>
 
@@ -202,6 +202,6 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     <details>
     <summary>Expected results</summary>
 
-    1. You should see a "DEPLOYMENT COMPLETE" message at the end of the terminal output.
+    1. You will see a "DEPLOYMENT COMPLETE" message at the end of the terminal output.
     
     </details>
