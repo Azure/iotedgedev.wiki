@@ -26,8 +26,8 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     **macOS**
     ```
-    mkdir /home/iotedge
-    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v /home/iotedge:/home/iotedge microsoft/iotedgedev
+    mkdir ~/iotedge
+    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
 1. **Initialize IoT Edge solution and setup Azure resources**
