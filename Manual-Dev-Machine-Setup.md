@@ -56,7 +56,8 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     > You need .NET Core SDK 2.1 or later to run it on ARM. There is no official document on installing .NET Core SDK 2.1 on ARM yet, but you can follow the [ARM32v7 Dockerfile](https://github.com/dotnet/dotnet-docker/blob/master/2.1/sdk/stretch/arm32v7/Dockerfile).
     
     ##### Python module
-    Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
+    1. Install **[Git](https://git-scm.com/)**
+    2. Install **[Cookiecutter](https://github.com/audreyr/cookiecutter)**
     ```
     pip install -U cookiecutter
     ```
@@ -67,5 +68,12 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     ```
     npm i -g yo generator-azure-iot-edge-module
     ```
+
+    ##### C module
+    Install **[Git](https://git-scm.com/)**
+
+    ##### Java module
+    1. Install **[JDK](https://www.oracle.com/technetwork/java/javase/downloads/index.html)**
+    1. Install **[Maven](https://maven.apache.org/)**
 
 1. Follow the [Usage Wiki](usage) to learn the usage of IoT Edge Dev Tool
