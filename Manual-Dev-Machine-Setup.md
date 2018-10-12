@@ -69,9 +69,6 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
     npm i -g yo generator-azure-iot-edge-module
     ```
 
-    ##### C module
-    Install **[Git](https://git-scm.com/)**
-
     ##### Java module
     1. Install **[JDK](https://www.oracle.com/technetwork/java/javase/downloads/index.html)**
     1. Install **[Maven](https://maven.apache.org/)**
