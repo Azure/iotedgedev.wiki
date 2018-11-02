@@ -20,7 +20,7 @@ If you are using a separate Edge device, like a Raspberry Pi, you do not need to
 
     `iotedgedev add <module-name> --template <template>`
     
-    > Currently the available template values are `csharp`, `nodejs`, `python`, `csharpfunction`. We are working on supporting more templates.
+    > Currently the available template values are `c`, `csharp`, `java`, `nodejs`, `python`, `csharpfunction`. We are working on supporting more templates.
 
 1. **Build IoT Edge module images**
 

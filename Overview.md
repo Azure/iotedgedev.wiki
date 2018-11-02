@@ -10,10 +10,13 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
     - Python
     - Pip
     - Azure CLI
+    - Git
     - .NET Core SDK
+    - OpenJDK
     - Node.js
     - [C# module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Module/)
-    - [Yeoman](http://yeoman.io/) and [Node.js template](https://www.npmjs.com/package/generator-azure-iot-edge-module)
+    - Maven (for scaffolding [Java modules](https://github.com/Microsoft/azure-maven-archetypes/tree/master/azure-iot-edge-archetype))
+    - [Yeoman](http://yeoman.io/) and [Node.js module template](https://www.npmjs.com/package/generator-azure-iot-edge-module)
     - [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) (for scaffolding [Python modules](https://github.com/Azure/cookiecutter-azure-iot-edge-module))
     - [C# Functions module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Function/)
 

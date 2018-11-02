@@ -34,9 +34,11 @@ Usage: iotedgedev add [OPTIONS] NAME
   Add a new module to the solution, where NAME is the module name
 
 Options:
-  -t, --template [csharp|nodejs|python|csharpfunction]
-                                  Specify the template used to create the new
-                                  module  [default: csharp; required]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev build**
@@ -79,9 +81,11 @@ Usage: iotedgedev init [OPTIONS]
 Options:
   -m, --module TEXT               Specify the name of the default module
                                   [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
                                   Specify the template used to create the
                                   default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev log**
@@ -119,9 +123,11 @@ Usage: iotedgedev new [OPTIONS] NAME
 Options:
   -m, --module TEXT               Specify the name of the default module
                                   [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
                                   Specify the template used to create the
                                   default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev push**
@@ -386,9 +392,11 @@ Usage: iotedgedev solution add [OPTIONS] NAME
   Add a new module to the solution, where NAME is the module name
 
 Options:
-  -t, --template [csharp|nodejs|python|csharpfunction]
-                                  Specify the template used to create the new
-                                  module  [default: csharp; required]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev solution build**
@@ -452,9 +460,11 @@ Usage: iotedgedev solution init [OPTIONS]
 Options:
   -m, --module TEXT               Specify the name of the default module
                                   [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
                                   Specify the template used to create the
                                   default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev solution new**
@@ -467,9 +477,11 @@ Usage: iotedgedev solution new [OPTIONS] NAME
 Options:
   -m, --module TEXT               Specify the name of the default module
                                   [default: filtermodule]
-  -t, --template [csharp|nodejs|python|csharpfunction]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
                                   Specify the template used to create the
                                   default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 **iotedgedev solution push**

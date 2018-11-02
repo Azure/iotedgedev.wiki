@@ -64,14 +64,16 @@ Here is the help message for a specific command. Only the parameters relevant to
 
 ```
 $ iotedgedev solution add --help
-Usage: iotedgedev solution add [OPTIONS] NAME
+Usage: iotedgedev add [OPTIONS] NAME
 
   Add a new module to the solution, where NAME is the module name
 
 Options:
-  -t, --template [csharp|nodejs|python|csharpfunction]
-                                  Specify the template used to create the new
-                                  module  [default: csharp; required]
+  -t, --template [c|csharp|java|nodejs|python|csharpfunction]
+                                  Specify the template used to create the
+                                  default module  [default: csharp]
+  -g, --group-id TEXT             (Java modules only) Specify the groupId
+                                  [default: com.edgemodule]
   -h, --help                      Show this message and exit.
 ```
 
