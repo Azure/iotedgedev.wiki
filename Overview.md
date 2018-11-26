@@ -39,7 +39,7 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
 
     `iotedgedev push --deploy`
     
-    > This will `iotedgedev build`, `iotedgedev push`, and `iotedgedev deploy`.
+    > This will run `iotedgedev build`, `iotedgedev push`, and `iotedgedev deploy` on deployment.template.json targeting amd64 platform. You can use the `--file` and `--platform` parameters to change this behavior.
 
     If your module is included in the `BYPASS_MODULES` environment variable, or not included in the deployment manifest template, then the `iotedgedev build` and `iotedgedev push` steps will be skipped.
     
@@ -49,7 +49,7 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
 
 1. **Start**: Start IoT Edge Simulator:
 
-    `iotedgedev start`
+    `iotedgedev start -f config/deployment.amd64.json`
 
 1. **View Messages**: View Messages Sent from IoT Edge to IoT Hub:
 

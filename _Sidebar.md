@@ -2,7 +2,6 @@
 * Dev Machine Setup
     * [Quickstart with IoT Edge Dev Container](quickstart-with-iot-edge-dev-container)
     * [Manual Setup](manual-dev-machine-setup)
-* [Usage](usage)
 * [Azure Setup](azure-setup)
 * [Edge Device Setup](edge-device-setup)
 * [Command List](command-list)

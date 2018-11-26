@@ -11,8 +11,8 @@ Commands:
   add        Add a new module to the solution
   build      Build the solution
   deploy     Deploy solution to IoT Edge device
-  genconfig  Expand environment variables and placeholders in *.template.json
-             and copy to config folder
+  genconfig  Expand environment variables and placeholders in deployment
+             manifest template file and copy to config folder
   init       Create a new IoT Edge solution and provision Azure resources
   log        Open a new terminal window for EdgeAgent, EdgeHub and each Edge
              module and save to LOGS_PATH
@@ -48,10 +48,14 @@ Usage: iotedgedev build [OPTIONS]
   Build the solution
 
 Options:
-  -p, --push    Push module images to container registry  [default: False]
-  -d, --deploy  Deploy modules to Edge device using deployment.json in the
-                config folder  [default: False]
-  -h, --help    Show this message and exit.
+  -p, --push           Push module images to container registry  [default:
+                       False]
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev deploy**
 ```
@@ -60,17 +64,22 @@ Usage: iotedgedev deploy [OPTIONS]
   Deploy solution to IoT Edge device
 
 Options:
-  -h, --help  Show this message and exit.
+  -f, --file TEXT  Specify the deployment manifest file  [default:
+                   config\deployment.amd64.json]
+  -h, --help       Show this message and exit.
 ```
 **iotedgedev genconfig**
 ```
 Usage: iotedgedev genconfig [OPTIONS]
 
-  Expand environment variables and placeholders in *.template.json and copy
-  to config folder
+  Expand environment variables and placeholders in deployment manifest
+  template file and copy to config folder
 
 Options:
-  -h, --help  Show this message and exit.
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev init**
 ```
@@ -137,11 +146,14 @@ Usage: iotedgedev push [OPTIONS]
   Push module images to container registry
 
 Options:
-  -d, --deploy  Deploy modules to Edge device using deployment.json in the
-                config folder  [default: False]
-  --no-build    Inform the push command to not build modules images before
-                pushing to container registry  [default: False]
-  -h, --help    Show this message and exit.
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  --no-build           Inform the push command to not build module images
+                       before pushing to container registry  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev setup**
 ```
@@ -163,19 +175,24 @@ Usage: iotedgedev start [OPTIONS]
   `iotedgedev simulator start -i input1,input2 [-p 53000]`
 
 Options:
-  -u, --setup         Setup IoT Edge simulator before starting.  [default:
-                      False]
-  -s, --solution      Start IoT Edge simulator in solution mode using the
-                      deployment.json in config folder.  [default: False]
-  -v, --verbose       Show the solution container logs.  [default: False]
-  -b, --build         Build the solution before starting IoT Edge simulator in
-                      solution mode.  [default: False]
-  -i, --inputs TEXT   Start IoT Edge simulator in single module mode using the
-                      specified comma-separated inputs of the target module,
-                      e.g., `input1,input2`.
-  -p, --port INTEGER  Port of the service for sending message.  [default:
-                      53000]
-  -h, --help          Show this message and exit.
+  -u, --setup          Setup IoT Edge simulator before starting.  [default:
+                       False]
+  -s, --solution       Start IoT Edge simulator in solution mode using the
+                       deployment.json in config folder.  [default: False]
+  -v, --verbose        Show the solution container logs.  [default: False]
+  -b, --build          Build the solution before starting IoT Edge simulator
+                       in solution mode.  [default: False]
+  -f, --file TEXT      Specify the deployment manifest file. When `--build`
+                       flag is set, specify a deployment manifest template and
+                       it will be built.  [default:
+                       config\deployment.amd64.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -i, --inputs TEXT    Start IoT Edge simulator in single module mode using
+                       the specified comma-separated inputs of the target
+                       module, e.g., `input1,input2`.
+  -p, --port INTEGER   Port of the service for sending message.  [default:
+                       53000]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev stop**
 ```
@@ -342,19 +359,24 @@ Usage: iotedgedev simulator start [OPTIONS]
   `iotedgedev simulator start -i input1,input2 [-p 53000]`
 
 Options:
-  -u, --setup         Setup IoT Edge simulator before starting.  [default:
-                      False]
-  -s, --solution      Start IoT Edge simulator in solution mode using the
-                      deployment.json in config folder.  [default: False]
-  -v, --verbose       Show the solution container logs.  [default: False]
-  -b, --build         Build the solution before starting IoT Edge simulator in
-                      solution mode.  [default: False]
-  -i, --inputs TEXT   Start IoT Edge simulator in single module mode using the
-                      specified comma-separated inputs of the target module,
-                      e.g., `input1,input2`.
-  -p, --port INTEGER  Port of the service for sending message.  [default:
-                      53000]
-  -h, --help          Show this message and exit.
+  -u, --setup          Setup IoT Edge simulator before starting.  [default:
+                       False]
+  -s, --solution       Start IoT Edge simulator in solution mode using the
+                       deployment.json in config folder.  [default: False]
+  -v, --verbose        Show the solution container logs.  [default: False]
+  -b, --build          Build the solution before starting IoT Edge simulator
+                       in solution mode.  [default: False]
+  -f, --file TEXT      Specify the deployment manifest file. When `--build`
+                       flag is set, specify a deployment manifest template and
+                       it will be built.  [default:
+                       config\deployment.amd64.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -i, --inputs TEXT    Start IoT Edge simulator in single module mode using
+                       the specified comma-separated inputs of the target
+                       module, e.g., `input1,input2`.
+  -p, --port INTEGER   Port of the service for sending message.  [default:
+                       53000]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev simulator stop**
 ```
@@ -379,8 +401,8 @@ Commands:
   build      Build the solution
   deploy     Deploy solution to IoT Edge device
   e2e        Push, deploy, start, monitor
-  genconfig  Expand environment variables and placeholders in *.template.json
-             and copy to config folder
+  genconfig  Expand environment variables and placeholders in deployment
+             manifest template file and copy to config folder
   init       Create a new IoT Edge solution and provision Azure resources
   new        Create a new IoT Edge solution
   push       Push module images to container registry
@@ -406,10 +428,14 @@ Usage: iotedgedev solution build [OPTIONS]
   Build the solution
 
 Options:
-  -p, --push    Push module images to container registry  [default: False]
-  -d, --deploy  Deploy modules to Edge device using deployment.json in the
-                config folder  [default: False]
-  -h, --help    Show this message and exit.
+  -p, --push           Push module images to container registry  [default:
+                       False]
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev solution build**
 ```
@@ -418,10 +444,14 @@ Usage: iotedgedev solution build [OPTIONS]
   Build the solution
 
 Options:
-  -p, --push    Push module images to container registry  [default: False]
-  -d, --deploy  Deploy modules to Edge device using deployment.json in the
-                config folder  [default: False]
-  -h, --help    Show this message and exit.
+  -p, --push           Push module images to container registry  [default:
+                       False]
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev solution deploy**
 ```
@@ -430,7 +460,9 @@ Usage: iotedgedev solution deploy [OPTIONS]
   Deploy solution to IoT Edge device
 
 Options:
-  -h, --help  Show this message and exit.
+  -f, --file TEXT  Specify the deployment manifest file  [default:
+                   config\deployment.amd64.json]
+  -h, --help       Show this message and exit.
 ```
 **iotedgedev solution e2e**
 ```
@@ -445,11 +477,14 @@ Options:
 ```
 Usage: iotedgedev solution genconfig [OPTIONS]
 
-  Expand environment variables and placeholders in *.template.json and copy
-  to config folder
+  Expand environment variables and placeholders in deployment manifest
+  template file and copy to config folder
 
 Options:
-  -h, --help  Show this message and exit.
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
 **iotedgedev solution init**
 ```
@@ -491,9 +526,12 @@ Usage: iotedgedev solution push [OPTIONS]
   Push module images to container registry
 
 Options:
-  -d, --deploy  Deploy modules to Edge device using deployment.json in the
-                config folder  [default: False]
-  --no-build    Inform the push command to not build modules images before
-                pushing to container registry  [default: False]
-  -h, --help    Show this message and exit.
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  --no-build           Inform the push command to not build module images
+                       before pushing to container registry  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```

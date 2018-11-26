@@ -4,7 +4,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
 1. **Install [Docker CE](https://docs.docker.com/install/)**
 
-    - On Windows, only Linux containers are supported at this time. Windows container support is coming very soon! Please follow [the document](https://docs.docker.com/docker-for-windows/#shared-drives) to open Docker Settings and setup a Shared Drive.
+    - Please follow [the document](https://docs.docker.com/docker-for-windows/#shared-drives) to open Docker Settings and setup a Shared Drive.
     - For macOS, please follow [the document](https://docs.docker.com/docker-for-mac/#file-sharing) to choose local directories to share with your containers.
 
 
@@ -21,7 +21,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     **Linux**
     ```
     sudo mkdir /home/iotedge
-    sudo docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v /home/iotedge:/home/iotedge microsoft/iotedgedev
+    sudo docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
     **macOS**
@@ -44,6 +44,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
     ```
         │  .env
         │  .gitignore
+        │  deployment.debug.template.json
         │  deployment.template.json
         │
         ├─.vscode
@@ -72,7 +73,7 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
             "status": "running",
             "restartPolicy": "always",
             "settings": {
-                "image": "${MODULES.filtermodule.amd64}",
+                "image": "${MODULES.filtermodule}",
                 "createOptions": ""
             }
         }
@@ -107,18 +108,20 @@ You can use the IoT Edge Dev Tool container to avoid having to install all the d
 
     `sudo iotedgedev build`
 
+    > This step will build user modules in deployment.template.json targeting amd64 platform. You can use the `--file` and `--platform` parameters to change this behavior.
+
     <details>
     <summary>More information</summary>
 
     1. You will see a "BUILD COMPLETE" for each module and no error messages in the terminal output.
-	2. Open `config/deployment.json` file, you will see the module image placeholders expanded correctly.
+	2. Open `config/deployment.amd64.json` file, you will see the module image placeholders expanded correctly.
     3. Run `sudo docker image ls`, you will see the module images you just built.
 
     </details>
 
 1. **Setup and start the IoT Edge Simulator to run the solution**
 
-    `sudo iotedgedev start --setup`
+    `sudo iotedgedev start --setup --file config/deployment.amd64.json`
 
     > IoT Edge Simulator does not support running Python and C modules yet. You'll need IoT Edge Runtime to run your Python and C modules.
 
