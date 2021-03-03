@@ -82,5 +82,17 @@ Note: The `--content` field is to be filled with your deployment manifest. You c
 
 2. Follow [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-deploy-at-scale?view=iotedge-2018-06) to create a layered deployment from scratch (you must provide your image URI). You can push your solution image to your container registry using the following command:
 ```bash
+Usage: iotedgedev push [OPTIONS]
 
+  Push module images to container registry
+
+Options:
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  --no-build           Inform the push command to not build module images
+                       before pushing to container registry  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
 ```
