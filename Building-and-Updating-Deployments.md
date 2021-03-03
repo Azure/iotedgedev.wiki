@@ -2,9 +2,26 @@
 
 Once you have finished adding all of your modules, you can build your deployment and test using the simulator.
 
-## Build
+## Build your solution
+
+```bash
+Usage: iotedgedev build [OPTIONS]
+
+  Build the solution
+
+Options:
+  -p, --push           Push module images to container registry  [default:
+                       False]
+  -d, --deploy         Deploy modules to Edge device using deployment.json in
+                       the config folder  [default: False]
+  -f, --file TEXT      Specify the deployment manifest template file
+                       [default: deployment.template.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -h, --help           Show this message and exit.
+```
 
 ## Run the Simulator
+
 
 Note: IoTEdgeDev is meant to develop deployments for individual devices. There is currently no support for scaled deployments on this tool. However, this feature is in the development team's backlog.
 
