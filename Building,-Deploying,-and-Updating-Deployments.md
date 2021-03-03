@@ -87,7 +87,7 @@ You can also use IoT Edge Dev Tool to host the IoT Edge runtime from your own Az
 iotedgedev docker setup-registry
 ```
 
-#### Now you can push your solution image to your container registry
+#### Now you can push your module images to your container registry
 
 ```bash
 iotedgedev push
