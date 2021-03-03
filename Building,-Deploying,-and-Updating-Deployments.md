@@ -81,13 +81,23 @@ A: We plan on adding support for layered deployments soon. However, in the meant
 
 You can also use IoT Edge Dev Tool to host the IoT Edge runtime from your own Azure Container Registry or a local container registry. Set the `.env` values for your container registry and run the following command. It will pull all the IoT Edge containers from Microsoft Container Registry, tag them and push them to the container registry you have specified in `.env`. 
 
+Create an Azure Container Registry through [the portal](https://docs.microsoft.com/en-us/azure/container-registry/container-registry-get-started-portal) or the [Azure CLI](https://docs.microsoft.com/en-us/azure/container-registry/container-registry-get-started-azure-cli). Go to your container registry in the Azure portal and click on the "Access Keys" page on the left sidebar. Toggle the enable Admin feature, and then copy the following information to your .env file in your working directory for your current IoTEdgeDev solution.
+
+```
+CONTAINER_REGISTRY_SERVER="<login_server"
+CONTAINER_REGISTRY_USERNAME="<admin_user>"
+CONTAINER_REGISTRY_PASSWORD="<password>"
+``` 
+
+#### Now you can push your module images to your container registry
+
 > Use 'sudo' for Linux/Raspberry Pi
 
 ```bash
-iotedgedev docker setup-registry
+iotedgedev docker setup
 ```
 
-#### Now you can push your module images to your container registry
+If you would like to update or add module images after you have already run the above, run the following command:
 
 ```bash
 iotedgedev push
