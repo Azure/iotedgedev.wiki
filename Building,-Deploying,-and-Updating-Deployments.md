@@ -76,23 +76,26 @@ Note: IoTEdgeDev is meant to develop deployments for individual devices. There i
 Q: Does IoTEdgeDev support Layered Deployments?
 A: We plan on adding support for layered deployments soon. However, in the meantime you take any one of these steps to create and deploy layered deployments.
 
-1. Follow [this guide](https://docs.microsoft.com/en-us/cli/azure/ext/azure-iot/iot/edge/deployment?view=azure-cli-latest#ext_azure_iot_az_iot_edge_deployment_create) to create a deployment using the Azure Cli. You can install the Azure Cli [here](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
+### Before you create your layered deployment, push the module images you created in IoTEdgeDev to a container registry.
+#### First, set up your container registry
 
-Note: The `--content` field is to be filled with your deployment manifest. You can generate your deployment manifest in iotedgedev and then change it to meet the layered deployments format as laid out in [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/module-deployment-monitoring?view=iotedge-2018-06#layered-deployment).
+You can also use IoT Edge Dev Tool to host the IoT Edge runtime from your own Azure Container Registry or a local container registry. Set the `.env` values for your container registry and run the following command. It will pull all the IoT Edge containers from Microsoft Container Registry, tag them and push them to the container registry you have specified in `.env`. 
 
-2. Follow [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-deploy-at-scale?view=iotedge-2018-06) to create a layered deployment from scratch (you must provide your image URI). You can push your solution image to your container registry using the following command:
+> Use 'sudo' for Linux/Raspberry Pi
+
 ```bash
-Usage: iotedgedev push [OPTIONS]
-
-  Push module images to container registry
-
-Options:
-  -d, --deploy         Deploy modules to Edge device using deployment.json in
-                       the config folder  [default: False]
-  --no-build           Inform the push command to not build module images
-                       before pushing to container registry  [default: False]
-  -f, --file TEXT      Specify the deployment manifest template file
-                       [default: deployment.template.json]
-  -P, --platform TEXT  Specify the platform  [default: amd64]
-  -h, --help           Show this message and exit.
+iotedgedev docker setup-registry
 ```
+
+#### Now you can push your solution image to your container registry
+
+```bash
+iotedgedev push
+```
+
+### 1. Follow [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-deploy-at-scale?view=iotedge-2018-06) to create a layered deployment from the modules you created in IoTEdgeDev. 
+
+### 2. Follow [this guide](https://docs.microsoft.com/en-us/cli/azure/ext/azure-iot/iot/edge/deployment?view=azure-cli-latest#ext_azure_iot_az_iot_edge_deployment_create) to create a deployment using the Azure Cli. You can install the Azure Cli [here](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
+
+Note: The `--content` field is to be filled with your deployment manifest. You can generate your deployment manifest in iotedgedev and then change it to meet the layered deployments format as laid out in [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/module-deployment-monitoring?view=iotedge-2018-06#layered-deployment). You can point to the URIs of the modules you just pushed in your deployment manifest.
+
