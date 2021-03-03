@@ -2,7 +2,7 @@
 
 Once you have finished adding all of your modules, you can build your deployment and test using the simulator.
 
-## Build your solution
+## Build your solution (deployment)
 
 ```bash
 Usage: iotedgedev build [OPTIONS]
@@ -20,8 +20,18 @@ Options:
   -h, --help           Show this message and exit.
 ```
 
-## Run the Simulator
+## Deploying your solution (deployment)
 
+After you've built your solution, you can deploy it to the target device you selected in the `iotedgedev init` phase. You can use the following command to deploy to your target device.
+
+```bash
+
+```
+
+## Updating your solution (deployment)
+
+Any time you would like to update your solution (deployment) on your target device, you can do so by re-deploying your solution. 
+Note: Your device will have to kill the IoT Edge Runtime and restart. If you would like to update your device's twin properties or target conditions, you must follow [this guide](https://docs.microsoft.com/en-us/cli/azure/ext/azure-iot/iot/edge/deployment?view=azure-cli-latest#ext_azure_iot_az_iot_edge_deployment_update) and do so via the [Azure Cli](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli).
 
 Note: IoTEdgeDev is meant to develop deployments for individual devices. There is currently no support for scaled deployments on this tool. However, this feature is in the development team's backlog.
 
