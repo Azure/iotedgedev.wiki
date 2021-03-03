@@ -22,8 +22,33 @@ Options:
 
 ## Test using the simulator
 ```bash
+Usage: iotedgedev start [OPTIONS]
 
+  Start IoT Edge simulator. To start in solution mode, use `iotedgdev
+  simulator start -s [-v] [-b]`. To start in single module mode, use
+  `iotedgedev simulator start -i input1,input2 [-p 53000]`
+
+Options:
+  -u, --setup          Setup IoT Edge simulator before starting.  [default:
+                       False]
+  -s, --solution       Start IoT Edge simulator in solution mode using the
+                       deployment.json in config folder.  [default: False]
+  -v, --verbose        Show the solution container logs.  [default: False]
+  -b, --build          Build the solution before starting IoT Edge simulator
+                       in solution mode.  [default: False]
+  -f, --file TEXT      Specify the deployment manifest file. When `--build`
+                       flag is set, specify a deployment manifest template and
+                       it will be built.  [default:
+                       config\deployment.amd64.json]
+  -P, --platform TEXT  Specify the platform  [default: amd64]
+  -i, --inputs TEXT    Start IoT Edge simulator in single module mode using
+                       the specified comma-separated inputs of the target
+                       module, e.g., `input1,input2`.
+  -p, --port INTEGER   Port of the service for sending message.  [default:
+                       53000]
+  -h, --help           Show this message and exit.
 ```
+
 ## Deploying your solution (deployment)
 
 After you've built your solution, you can deploy it to the target device you selected in the `iotedgedev init` phase. You can use the following command to deploy to your target device.
@@ -55,4 +80,7 @@ A: We plan on adding support for layered deployments soon. However, in the meant
 
 Note: The `--content` field is to be filled with your deployment manifest. You can generate your deployment manifest in iotedgedev and then change it to meet the layered deployments format as laid out in [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/module-deployment-monitoring?view=iotedge-2018-06#layered-deployment).
 
-2. Follow [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-deploy-at-scale?view=iotedge-2018-06) to create a layered deployment from scratch (you must provide your base image URI). You can generate your base image using the iotedgedev/docker/build-docker.sh tool after you have followed the steps to build your solution.
+2. Follow [this guide](https://docs.microsoft.com/en-us/azure/iot-edge/how-to-deploy-at-scale?view=iotedge-2018-06) to create a layered deployment from scratch (you must provide your image URI). You can push your solution image to your container registry using the following command:
+```bash
+
+```
