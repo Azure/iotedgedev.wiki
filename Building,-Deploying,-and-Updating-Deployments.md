@@ -20,6 +20,10 @@ Options:
   -h, --help           Show this message and exit.
 ```
 
+## Test using the simulator
+```bash
+
+```
 ## Deploying your solution (deployment)
 
 After you've built your solution, you can deploy it to the target device you selected in the `iotedgedev init` phase. You can use the following command to deploy to your target device.
