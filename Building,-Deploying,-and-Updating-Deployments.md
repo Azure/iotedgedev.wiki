@@ -25,7 +25,14 @@ Options:
 After you've built your solution, you can deploy it to the target device you selected in the `iotedgedev init` phase. You can use the following command to deploy to your target device.
 
 ```bash
+Usage: iotedgedev deploy [OPTIONS]
 
+  Deploy solution to IoT Edge device
+
+Options:
+  -f, --file TEXT  Specify the deployment manifest file  [default:
+                   config\deployment.amd64.json]
+  -h, --help       Show this message and exit.
 ```
 
 ## Updating your solution (deployment)
