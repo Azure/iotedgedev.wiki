@@ -1,6 +1,6 @@
 The **Azure IoT Edge Dev Tool** enables you to do all of the following with simple one-line CLI commands.
 
-1. **Start Container**:
+1.**Start Container**:
 
 Below command is running the tool in Windows host OS. For other operating system, please follow [the document](https://github.com/Azure/iotedgedev/blob/master/README.md).
 
