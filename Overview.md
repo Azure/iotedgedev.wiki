@@ -4,7 +4,9 @@ The **Azure IoT Edge Dev Tool** enables you to do all of the following with simp
 
 Below command is running the tool in Windows host OS. For other operating system, please follow [the document](https://github.com/Azure/iotedgedev/blob/master/README.md).
 
-`docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev`
+ ```
+docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev
+ ```
 
     This container includes all of the dependencies you need for IoT Edge development, including:
 
