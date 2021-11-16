@@ -1,29 +1,12 @@
 The **Azure IoT Edge Dev Tool** enables you to do all of the following with simple one-line CLI commands.
 
-1.**Start Container**:
+**Start Container**:
 
 Below command is running the tool in Windows host OS. For other operating system, please follow [the document](https://github.com/Azure/iotedgedev/blob/master/README.md).
 
  ```
 docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev
  ```
-
-
- This container includes all of the dependencies you need for IoT Edge development, including:
-
-    - Docker
-    - Python
-    - Pip
-    - Azure CLI
-    - Git
-    - .NET Core SDK
-    - OpenJDK
-    - Node.js
-    - [C# module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Module/)
-    - Maven (for scaffolding [Java modules](https://github.com/Microsoft/azure-maven-archetypes/tree/master/azure-iot-edge-archetype))
-    - [Yeoman](http://yeoman.io/) and [Node.js module template](https://www.npmjs.com/package/generator-azure-iot-edge-module)
-    - [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) (for scaffolding [Python modules](https://github.com/Azure/cookiecutter-azure-iot-edge-module))
-    - [C# Functions module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Function/)
     
 1. **Create Solution**: Create a new IoT Edge Solution that includes a sample module and all the the required configuration files.
 
