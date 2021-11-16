@@ -6,6 +6,7 @@ Below command is running the tool in Windows host OS. For other operating system
 
     `docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev`
 
+
     This container includes all of the dependencies you need for IoT Edge development, including:
 
     - Docker
