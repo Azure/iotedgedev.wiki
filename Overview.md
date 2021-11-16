@@ -24,7 +24,6 @@ docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/
     - [Cookiecutter](https://cookiecutter.readthedocs.io/en/latest/) (for scaffolding [Python modules](https://github.com/Azure/cookiecutter-azure-iot-edge-module))
     - [C# Functions module template](https://www.nuget.org/packages/Microsoft.Azure.IoT.Edge.Function/)
 
-    You can also directly install with: `pip install iotedgedev`
     
 1. **Create Solution**: Create a new IoT Edge Solution that includes a sample module and all the the required configuration files.
 
