@@ -1,26 +1,12 @@
-## Overview
-For the absolute fastest way to get started with IoT Edge Dev, please see the [Quickstart](#quickstart) section below.
+Here is the absolute fastest way to get IoT Edge Dev Tool (aka `iotedgedev`) running on your dev machine with the IoT Edge Dev Container.
 
-For a more detailed overview of IoT Edge Dev Tool including setup and commands, please see the [Wiki](https://github.com/Azure/iotedgedev/wiki).
-
-## Quickstart
-
-> To set up development machines manually instead of using the IoT Edge Dev Container, please see the [Manual Development Machine Setup Wiki](https://github.com/Azure/iotedgedev/wiki/manual-dev-machine-setup).
-
-This quickstart will run a container, create a solution, setup Azure resources, build and deploy modules to your device, setup and start the IoT Edge simulator, monitor messages flowing into IoT Hub, and finally deploy to the IoT Edge runtime.
-
-<!-- Here's a 3 minute video walk-through of this Quickstart:
-
-[![Azure IoT Edge Dev Tool: Quickstart](assets/edgedevtoolquickstartsmall.png)](https://aka.ms/iotedgedevquickstart) -->
-
-The only thing you need to install is Docker. All of the other dev dependencies are included in the container. 
+You can use the IoT Edge Dev Tool container to avoid having to install all the dependencies on your local dev machine. The only thing you need to install is Docker. All of the other dev dependencies are included in the container. 
 
 1. **Install [Docker CE](https://docs.docker.com/install/)**
 
     - For Windows, please follow [the document](https://docs.docker.com/docker-for-windows/#shared-drives) to open Docker Settings and setup a Shared Drive.
     - For macOS, please follow [the document](https://docs.docker.com/docker-for-mac/#file-sharing) to choose local directories to share with your containers.
-    
-    Note: If the device is behind the proxy server, you can set the [proxy manually](https://docs.docker.com/network/proxy/#configure-the-docker-client) 
+
 
 1. **Run the IoT Edge Dev Container**
 
@@ -29,19 +15,19 @@ The only thing you need to install is Docker. All of the other dev dependencies 
     **Windows**
     ```
     mkdir c:\temp\iotedge
-    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev
+    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v c:/temp/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
     **Linux**
     ```
     sudo mkdir /home/iotedge
-    sudo docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev
+    sudo docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
     **macOS**
     ```
     mkdir ~/iotedge
-    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge mcr.microsoft.com/iotedge/iotedgedev
+    docker run -ti -v /var/run/docker.sock:/var/run/docker.sock -v ~/iotedge:/home/iotedge microsoft/iotedgedev
     ```
 
 1. **Initialize IoT Edge solution and setup Azure resources**
@@ -88,7 +74,7 @@ The only thing you need to install is Docker. All of the other dev dependencies 
             "restartPolicy": "always",
             "settings": {
                 "image": "${MODULES.filtermodule}",
-                "createOptions": {}
+                "createOptions": ""
             }
         }
         ```
@@ -121,21 +107,23 @@ The only thing you need to install is Docker. All of the other dev dependencies 
 1. **Build IoT Edge module images**
 
     `sudo iotedgedev build`
-    
-    > This step will build user modules in deployment.template.json targeting amd64 platform.
+
+    > This step will build user modules in deployment.template.json targeting amd64 platform. You can use the `--file` and `--platform` parameters to change this behavior.
 
     <details>
     <summary>More information</summary>
 
     1. You will see a "BUILD COMPLETE" for each module and no error messages in the terminal output.
-    1. Open `config/deployment.amd64.json` file, you will see the module image placeholders expanded correctly.
-    1. Run `sudo docker image ls`, you will see the module images you just built.
+	2. Open `config/deployment.amd64.json` file, you will see the module image placeholders expanded correctly.
+    3. Run `sudo docker image ls`, you will see the module images you just built.
 
     </details>
 
 1. **Setup and start the IoT Edge Simulator to run the solution**
 
     `sudo iotedgedev start --setup --file config/deployment.amd64.json`
+
+    > IoT Edge Simulator does not support running Python and C modules yet. You'll need IoT Edge Runtime to run your Python and C modules.
 
     <details>
     <summary>More information</summary>
@@ -153,11 +141,5 @@ The only thing you need to install is Docker. All of the other dev dependencies 
     <summary>More information</summary>
 
     1. You will see your expected messages sending to IoT Hub
-    2. Stopping the monitor doesn't stop the simulator. It will continue running until it is explicitely stopped using `iotedgedev stop` and at that time all containers used by the simulator will be cleaned up.
 
     </details>
-
-1. **Docker containers/images management**
-    1. The containers used by the simulator will be cleaned up when the simulator stops running `iotedgedev stop`
-    2. All remaining containers can be cleaned up using `iotedgedev docker clean -c`
-    3. All remaining images can be cleaned up using `iotedgedev docker clean -i`
