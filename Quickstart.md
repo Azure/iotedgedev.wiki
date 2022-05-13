@@ -14,7 +14,7 @@ At the end of this quickstart, you should have the following:
 
 ## Pre-requisites
 
-- Docker (see [Install Docker docs](Install-Docker.md) for details) and add user to `docker` Unix group (see [documentation](https://docs.docker.com/engine/install/linux-postinstall/)).
+- Docker (see [Install Docker docs](Install-Docker) for details) and add user to `docker` Unix group (see [documentation](https://docs.docker.com/engine/install/linux-postinstall/)).
 
 ## Quickstart steps
 
