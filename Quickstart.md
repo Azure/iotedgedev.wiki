@@ -24,7 +24,7 @@ At the end of this quickstart, you should have the following:
 
     - Setup the development environment manually. Please follow the [Manual Development Machine Setup Wiki](https://github.com/Azure/iotedgedev/wiki/manual-dev-machine-setup).
     - Starting the devcontainer in VS Code (see [Developing inside a Container](https://code.visualstudio.com/docs/remote/containers) for steps on how to do so).
-    - Starting the devcontainer with Docker. Please follow the [Run the IoT Edge Dev Container with Docker docs](Run-Devcontainer-Docker.md).
+    - Starting the devcontainer with Docker. Please follow the [Run the IoT Edge Dev Container with Docker docs](Run-Devcontainer-Docker).
 
 2. Create empty directory for the IoT Edge solution resources.
 
