@@ -1,6 +1,6 @@
 * [Home](home)
 * Dev Machine Setup
-    * [Quickstart](quickstart)
+    * [Quickstart](Quickstart.md)
     * [Manual Setup](manual-dev-machine-setup)
 * [Azure Setup](azure-setup)
 * [Edge Device Setup](edge-device-setup)
